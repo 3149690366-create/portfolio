@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html data-cc-demo="style" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#FF6B9D">
+    <title>SANFU STYLE LAB | 寻找你的穿搭DNA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-y: auto;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFF0E6 25%, #FFE8E8 50%, #FFF5F0 75%, #FFF8F8 100%);
+            color: #333;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .app-container {
+            width: 100%;
+            min-height: 100%;
+            position: relative;
+        }
+
+        .page {
+            width: 100%;
+            min-height: 100vh;
+            height: auto;
+            position: relative;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+            overflow-y: visible;
+            padding-bottom: 80px;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            display: block;
+        }
+
+        /* 首页样式 */
+        .home-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #FFE8E8 0%, #FFF0F0 30%, #FFF5F5 60%, #FFF8F8 100%);
+        }
+
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-item {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0.35;
+            animation: float 15s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(255, 107, 157, 0.1));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-40px) rotate(15deg) scale(1.1); }
+            50% { transform: translateY(-20px) rotate(-10deg) scale(1.05); }
+            75% { transform: translateY(-50px) rotate(20deg) scale(1.08); }
+        }
+
+        .home-content {
+            z-index: 2;
+            text-align: center;
+            padding: 30px 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-logo {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FF8FB1 50%, #FFA5C4 100%);
+            border-radius: 20px;
+            padding: 20px 40px;
+            margin-bottom: 30px;
+            animation: pulse 2.5s ease-in-out infinite;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .logo-text {
+            font-size: 42px;
+            font-weight: 900;
+            color: white;
+            text-align: center;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .logo-subtitle {
+            font-size: 14px;
+            color: white;
+            text-align: center;
+            margin-top: 5px;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .story-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 245, 245, 0.9));
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin: 20px auto 30px;
+            max-width: 500px;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.12);
+            border: 2px solid rgba(255, 107, 157, 0.15);
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .story-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .story-text {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .music-btn {
+            position: fixed;
+            top: 25px;
+            right: 20px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6B9D, #FF8FB1);
+            border: none;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.5);
+        }
+
+        .music-btn.active {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        #musicIcon {
+            font-size: 24px;
+            display: block;
+        }
+
+        .game-story {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 247, 247, 0.85));
+            border-radius: 18px;
+            padding: 22px 28px;
+            margin: 15px auto 25px;
+            max-width: 550px;
+            border: 2px solid rgba(255, 107, 157, 0.18);
+            text-align: center;
+            animation: fadeInUp 0.6s ease;
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.1);
+        }
+
+        .story-emoji {
+            font-size: 36px;
+            margin-bottom: 10px;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .story-content {
+            font-size: 14.5px;
+            color: #555;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        .home-title {
+            font-size: 42px;
+            font-weight: 900;
+            color: #FF6B9D;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(255, 107, 157, 0.15);
+            line-height: 1.2;
+        }
+
+        .home-subtitle {
+            font-size: 20px;
+            color: #FF8FB1;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .home-features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            color: #FF6B9D;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.1);
+            font-weight: 500;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FF8FB1 50%, #FFA5C4 100%);
+            border: none;
+            padding: 18px 70px;
+            font-size: 22px;
+            font-weight: 600;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(255, 107, 157, 0.35);
+            min-width: 240px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .start-btn:hover::before {
+            left: 100%;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.45);
+        }
+
+        .start-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* 历史记录按钮 */
+        .history-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #FF6B9D;
+            padding: 12px 40px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #FF6B9D;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        .history-btn:hover {
+            background: #FF6B9D;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* 游戏页面通用样式 */
+        .game-page {
+            padding: 25px 15px;
+            background: linear-gradient(180deg, #FFF5F5 0%, #FFF0E6 40%, #FFF5F0 100%);
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: linear-gradient(180deg, #FFF5F5 0%, rgba(255, 245, 245, 0.95) 100%);
+            padding: 15px 0;
+            z-index: 100;
+        }
+
+        .progress-container {
+            max-width: 320px;
+            margin: 0 auto 20px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .step-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 107, 157, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .step-dot.active {
+            background: linear-gradient(135deg, #FF6B9D, #FF8FB1);
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(255, 107, 157, 0.4);
+        }
+
+        .step-dot.completed {
+            background: linear-gradient(135deg, #FF6B9D, #FF8FB1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 107, 157, 0.15);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF6B9D, #FF8FB1, #FFA5C4);
+            border-radius: 4px;
+            transition: width 0.6s ease;
+        }
+
+        .game-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #FF6B9D;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .game-subtitle {
+            font-size: 16px;
+            color: #FF8FB1;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        /* 场景选择 */
+        .scene-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .scene-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.15);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scene-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.05), rgba(255, 143, 177, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .scene-card:hover, .scene-card.selected {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.3);
+            border-color: #FF6B9D;
+        }
+
+        .scene-card.selected::before {
+            opacity: 1;
+        }
+
+        .scene-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+            display: block;
+            animation: floatItem 3s ease-in-out infinite;
+        }
+
+        @keyframes floatItem {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .scene-name {
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .scene-desc {
+            font-size: 13px;
+            color: #999;
+            line-height: 1.4;
+        }
+
+        /* 颜色雷达 */
+        .color-game-container {
+            padding: 15px;
+        }
+
+        .color-bubbles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto 25px;
+        }
+
+        .color-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-bubble {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            border: 4px solid transparent;
+            position: relative;
+        }
+
+        .color-bubble:hover {
+            transform: scale(1.15);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+        }
+
+        .color-bubble.selected {
+            transform: scale(1.25);
+            border-color: #FF6B9D;
+            box-shadow: 0 0 0 8px rgba(255, 107, 157, 0.15), 0 12px 35px rgba(255, 107, 157, 0.25);
+        }
+
+        .color-bubble.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 32px;
+            font-weight: 900;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .color-name {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .color-count {
+            margin-top: 25px;
+            font-size: 16px;
+            color: #FF6B9D;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* 风格偏好页 */
+        .style-prefs-container {
+            padding: 15px;
+        }
+
+        .pref-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(255, 107, 157, 0.1);
+        }
+
+        .pref-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #FF6B9D;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pref-title-icon {
+            font-size: 24px;
+        }
+
+        .pref-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pref-option {
+            padding: 12px 20px;
+            background: rgba(255, 107, 157, 0.08);
+            border-radius: 25px;
+            font-size: 15px;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+
+        .pref-option:hover {
+            background: rgba(255, 107, 157, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .pref-option.selected {
+            background: linear-gradient(135deg, #FF6B9D, #FF8FB1);
+            color: white;
+            border-color: #FF6B9D;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.3);
+        }
+
+        .continue-btn {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FF8FB1 100%);
+            border: none;
+            padding: 15px 50px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.3);
+            margin-top: 10px;
+            width: 100%;
+            max-width: 300px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .continue-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* 拖拽搭配 */
+        .wardrobe-container {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            padding: 10px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .wardrobe-zones {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: fixed;
+            left: 15px;
+            top: 120px;
+            z-index: 1000;
+            background: linear-gradient(180deg, #FFF5F5 0%, rgba(255, 245, 245, 0.98) 100%);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(255, 107, 157, 0.15);
+            width: 140px;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+
+        .wardrobe-zone {
+            background: white;
+            border-radius: 18px;
+            padding: 15px;
+            min-height: 80px;
+            border: 3px dashed rgba(255, 107, 157, 0.25);
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.08);
+        }
+
+        .wardrobe-zone.dragover {
+            border-color: #FF6B9D;
+            background: rgba(255, 107, 157, 0.08);
+            transform: scale(1.02);
+        }
+
+        .zone-label {
+            font-size: 13px;
+            color: #FF6B9D;
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .zone-item {
+            background: linear-gradient(135deg, #FFF5F5, #FFE8E8);
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #333;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            box-shadow: 0 3px 10px rgba(255, 107, 157, 0.15);
+            animation: fadeInUp 0.3s ease;
+            margin: 5px 0;
+        }
+
+        .clothes-selection {
+            flex: 1;
+            margin-left: 160px;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .clothes-section {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.08);
+        }
+
+        .section-label {
+            font-size: 16px;
+            font-weight: 700;
+            color: #FF6B9D;
+            margin-bottom: 15px;
+            padding-left: 5px;
+        }
+
+        .clothes-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .clothes-card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px 12px;
+            cursor: grab;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.12);
+            border: 3px solid transparent;
+            min-width: 85px;
+            text-align: center;
+        }
+
+        .clothes-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.2);
+        }
+
+        .clothes-card.dragging {
+            opacity: 0.6;
+            transform: scale(0.95) rotate(3deg);
+        }
+
+        .clothes-card.placed {
+            border-color: #FF6B9D;
+            background: linear-gradient(135deg, #FFF5F5, #FFE8E8);
+            transform: scale(0.95);
+        }
+
+        .clothes-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .clothes-name {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .wardrobe-actions {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(180deg, rgba(255, 245, 245, 0.98), rgba(255, 247, 247, 0.95));
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            box-shadow: 0 -4px 20px rgba(255, 107, 157, 0.1);
+        }
+
+        /* 结果页面 */
+        .result-page {
+            background: linear-gradient(180deg, #FFF5F5 0%, #FFF0E6 40%, #FFF5F0 100%);
+            padding: 25px 15px 40px;
+        }
+
+        .result-container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .result-header {
+            text-align: center;
+            padding: 30px 25px;
+            background: white;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 35px rgba(255, 107, 157, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 107, 157, 0.03), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(0deg); }
+            100% { transform: translateX(100%) rotate(0deg); }
+        }
+
+        .result-title {
+            font-size: 18px;
+            color: #FF6B9D;
+            margin-bottom: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .style-badge {
+            font-size: 32px;
+            font-weight: 900;
+            color: white;
+            background: linear-gradient(135deg, #FF6B9D, #FF8FB1, #FFA5C4);
+            padding: 18px 35px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 35px rgba(255, 107, 157, 0.4);
+            position: relative;
+        }
+
+        .match-score {
+            font-size: 70px;
+            font-weight: 900;
+            color: #FF6B9D;
+            margin-bottom: 5px;
+            line-height: 1;
+            animation: numberGrow 0.8s ease;
+        }
+
+        @keyframes numberGrow {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .match-label {
+            font-size: 15px;
+            color: #999;
+            font-weight: 500;
+        }
+
+        .style-description {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.1);
+        }
+
+        /* 风格分析 */
+        .analysis-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.1);
+        }
+
+        .analysis-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FF6B9D;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .analysis-item {
+            background: rgba(255, 107, 157, 0.05);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .analysis-item-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .analysis-item-label {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+
+        .analysis-item-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #FF6B9D;
+        }
+
+        /* 推荐商品 */
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #FF6B9D;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(255, 107, 157, 0.2);
+        }
+
+        .product-image {
+            font-size: 55px;
+            margin-bottom: 12px;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-name {
+            font-size: 15px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 19px;
+            color: #FF6B9D;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .product-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(255, 143, 177, 0.1));
+            color: #FF6B9D;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* AI点评 */
+        .ai-comment-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.1);
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .ai-icon {
+            font-size: 32px;
+        }
+
+        .ai-label {
+            font-size: 18px;
+            font-weight: 700;
+            color: #FF6B9D;
+        }
+
+        .ai-text {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #555;
+            min-height: 90px;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 20px;
+            background: #FF6B9D;
+            margin-left: 3px;
+            animation: blink 0.8s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* 推荐搭配 */
+        .outfit-suggestions {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.1);
+        }
+
+        .outfit-card {
+            background: linear-gradient(135deg, #FFF5F5, #FFE8E8);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .outfit-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #FF6B9D;
+            margin-bottom: 12px;
+        }
+
+        .outfit-items {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .outfit-item {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 36px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 海报 */
+        .poster-section {
+            margin-bottom: 30px;
+        }
+
+        .poster-preview {
+            background: linear-gradient(135deg, #FFE8E8, #FFF5F5, #FFF0E6);
+            border-radius: 25px;
+            padding: 35px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.2);
+            text-align: center;
+        }
+
+        .poster-logo {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .poster-title {
+            font-size: 28px;
+            font-weight: 900;
+            color: #FF6B9D;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .poster-tags {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .poster-tag {
+            background: rgba(255, 107, 157, 0.2);
+            color: #FF6B9D;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .poster-outfit {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .poster-item {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 38px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .poster-footer {
+            color: #FF8FB1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #FF6B9D, #FF8FB1);
+            border: none;
+            padding: 14px 35px;
+            font-size: 17px;
+            font-weight: 600;
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.3);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .action-btn.secondary {
+            background: white;
+            color: #FF6B9D;
+            border: 2px solid #FF6B9D;
+        }
+
+        /* 历史记录页 */
+        .history-page {
+            padding: 25px 15px;
+            background: linear-gradient(180deg, #FFF5F5 0%, #FFF0E6 100%);
+        }
+
+        .history-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .history-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #FF6B9D;
+            margin-bottom: 8px;
+        }
+
+        .history-list {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .history-item {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.2);
+        }
+
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .history-style {
+            font-size: 18px;
+            font-weight: 700;
+            color: #FF6B9D;
+        }
+
+        .history-date {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .history-match {
+            font-size: 24px;
+            font-weight: 800;
+            color: #FF8FB1;
+        }
+
+        .history-empty {
+            text-align: center;
+            padding: 50px 20px;
+            color: #999;
+            font-size: 16px;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #FF6B9D;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.15);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.25);
+        }
+
+        /* PC端适配 */
+        @media (min-width: 768px) {
+            .home-title {
+                font-size: 52px;
+            }
+
+            .home-subtitle {
+                font-size: 22px;
+            }
+
+            .start-btn {
+                padding: 20px 80px;
+                font-size: 24px;
+                min-width: 280px;
+            }
+
+            .scene-cards {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 900px;
+                gap: 20px;
+            }
+
+            .scene-card {
+                padding: 35px 25px;
+            }
+
+            .scene-icon {
+                font-size: 65px;
+            }
+
+            .color-bubbles {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 600px;
+                gap: 25px;
+            }
+
+            .color-bubble {
+                width: 95px;
+                height: 95px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .analysis-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* 移动端特殊样式 */
+        @media (max-width: 600px) {
+            .wardrobe-container {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .wardrobe-zones {
+                position: relative;
+                left: 0;
+                top: 0;
+                width: 100%;
+                flex-direction: row;
+                gap: 10px;
+                padding: 10px;
+                margin-bottom: 15px;
+                max-height: none;
+            }
+
+            .wardrobe-zone {
+                flex: 1;
+                min-height: 60px;
+                padding: 10px;
+            }
+
+            .clothes-selection {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .zone-label {
+                font-size: 12px;
+                margin-bottom: 8px;
+            }
+
+            .zone-item {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+
+            .clothes-section {
+                margin-bottom: 15px;
+                padding: 15px;
+            }
+
+            .section-label {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .clothes-card {
+                min-width: 70px;
+                padding: 10px 8px;
+            }
+
+            .clothes-icon {
+                font-size: 26px;
+                margin-bottom: 5px;
+            }
+
+            .clothes-name {
+                font-size: 12px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .home-title {
+                font-size: 60px;
+            }
+
+            .scene-card {
+                padding: 40px 30px;
+            }
+
+            .scene-icon {
+                font-size: 75px;
+            }
+
+            .result-container {
+                max-width: 750px;
+            }
+        }
+
+        /* 平板适配 */
+        @media (max-width: 767px) {
+            .brand-logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .home-title {
+                font-size: 36px;
+            }
+
+            .home-subtitle {
+                font-size: 17px;
+            }
+
+            .game-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 首页 -->
+        <div class="page home-page active" id="homePage">
+            <div class="floating-elements">
+                <span class="floating-item" style="left: 6%; top: 10%; animation-delay: 0s;">🎀</span>
+                <span class="floating-item" style="left: 85%; top: 15%; animation-delay: 1.2s;">👜</span>
+                <span class="floating-item" style="left: 12%; top: 55%; animation-delay: 2.4s;">🎧</span>
+                <span class="floating-item" style="left: 78%; top: 62%; animation-delay: 3.6s;">🕶️</span>
+                <span class="floating-item" style="left: 50%; top: 8%; animation-delay: 4.8s;">👗</span>
+                <span class="floating-item" style="left: 22%; top: 35%; animation-delay: 6s;">👟</span>
+                <span class="floating-item" style="left: 88%; top: 42%; animation-delay: 7.2s;">🧢</span>
+                <span class="floating-item" style="left: 5%; top: 78%; animation-delay: 8.4s;">🧥</span>
+                <span class="floating-item" style="left: 92%; top: 80%; animation-delay: 9.6s;">👠</span>
+                <span class="floating-item" style="left: 30%; top: 70%; animation-delay: 10.8s;">🧶</span>
+                <span class="floating-item" style="left: 65%; top: 30%; animation-delay: 12s;">👚</span>
+                <span class="floating-item" style="left: 40%; top: 85%; animation-delay: 13.2s;">👖</span>
+            </div>
+            
+            <!-- 音乐控制按钮 -->
+            <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+                <span id="musicIcon">🎵</span>
+            </button>
+            
+            <!-- 音频元素 -->
+            <audio id="bgm" loop>
+                <source src="https://assets.mixkit.co/music/preview/mixkit-ukulele-strum-696.mp3" type="audio/mpeg">
+            </audio>
+            
+            <div class="home-content">
+                <div class="brand-logo">
+                    <div class="logo-text">SANFU</div>
+                    <div class="logo-subtitle">三福时尚</div>
+                </div>
+                
+                <h1 class="home-title">SANFU STYLE LAB</h1>
+                <p class="home-subtitle">发现你的专属穿搭DNA</p>
+                
+                <div class="story-card">
+                    <div class="story-icon">💭</div>
+                    <p class="story-text">每件衣服都有自己的故事，等待被懂得它的人穿上。穿搭不只是搭配，更是表达自我的方式。你是哪种风格的穿搭使者呢？</p>
+                </div>
+                
+                <button class="start-btn" id="startBtn">开始探索</button>
+                
+                <button class="history-btn" id="historyBtn" style="display: none;">查看历史记录</button>
+            </div>
+        </div>
+
+        <!-- 游戏1：场景选择 -->
+        <div class="page game-page" id="game1Page">
+            <button class="back-btn" id="back1">← 返回</button>
+            <div class="game-header">
+                <div class="progress-container">
+                    <div class="progress-steps">
+                        <div class="step-dot active" id="step1"></div>
+                        <div class="step-dot" id="step2"></div>
+                        <div class="step-dot" id="step3"></div>
+                        <div class="step-dot" id="step4"></div>
+                        <div class="step-dot" id="step5"></div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 20%;"></div>
+                    </div>
+                </div>
+                <div class="game-story">
+                    <div class="story-emoji">🌟</div>
+                    <p class="story-content">今天阳光正好，你打开衣柜，思考着要去哪里。不同的场景，需要不同的穿搭来加持你的气场。让我们从你最向往的地方开始...</p>
+                </div>
+                
+                <h2 class="game-title">今天你最想去哪里？</h2>
+                <p class="game-subtitle">选择一个你最想去的场景，开启穿搭探索</p>
+            </div>
+            
+            <div class="scene-cards">
+                <div class="scene-card" data-scene="campus">
+                    <span class="scene-icon">🏫</span>
+                    <span class="scene-name">校园日常</span>
+                    <span class="scene-desc">青春活力，自在随性</span>
+                </div>
+                <div class="scene-card" data-scene="cafe">
+                    <span class="scene-icon">☕</span>
+                    <span class="scene-name">咖啡馆约会</span>
+                    <span class="scene-desc">温柔治愈，慵懒舒适</span>
+                </div>
+                <div class="scene-card" data-scene="concert">
+                    <span class="scene-icon">🎵</span>
+                    <span class="scene-name">音乐节派对</span>
+                    <span class="scene-desc">大胆个性，活力四射</span>
+                </div>
+                <div class="scene-card" data-scene="night">
+                    <span class="scene-icon">🌃</span>
+                    <span class="scene-name">城市夜游</span>
+                    <span class="scene-desc">酷炫有型，时尚感满分</span>
+                </div>
+                <div class="scene-card" data-scene="work">
+                    <span class="scene-icon">💼</span>
+                    <span class="scene-name">职场办公</span>
+                    <span class="scene-desc">简约干练，气质优雅</span>
+                </div>
+                <div class="scene-card" data-scene="date">
+                    <span class="scene-icon">🌹</span>
+                    <span class="scene-name">浪漫约会</span>
+                    <span class="scene-desc">甜美温柔，精致迷人</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏2：颜色雷达 -->
+        <div class="page game-page" id="game2Page">
+            <button class="back-btn" id="back2">← 返回</button>
+            <div class="game-header">
+                <div class="progress-container">
+                    <div class="progress-steps">
+                        <div class="step-dot completed" id="step1"></div>
+                        <div class="step-dot active" id="step2"></div>
+                        <div class="step-dot" id="step3"></div>
+                        <div class="step-dot" id="step4"></div>
+                        <div class="step-dot" id="step5"></div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%;"></div>
+                    </div>
+                </div>
+                <div class="game-story">
+                    <div class="story-emoji">🎨</div>
+                    <p class="story-content">色彩是穿搭的灵魂。你偏爱的颜色，藏着你的性格密码。选择3个让你心动的颜色，让我们一起探索你的色彩世界...</p>
+                </div>
+                
+                <h2 class="game-title">你的色彩雷达</h2>
+                <p class="game-subtitle">点击选择3个你最喜欢的颜色</p>
+            </div>
+            
+            <div class="color-game-container">
+                <div class="color-bubbles">
+                    <div class="color-item">
+                        <div class="color-bubble" data-color="cream" style="background: #FFF8E7;"></div>
+                        <div class="color-name">奶油白</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-bubble" data-color="skyblue" style="background: #87CEEB;"></div>
+                        <div class="color-name">天蓝色</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-bubble" data-color="pink" style="background: #FFB6C1;"></div>
+                        <div class="color-name">樱花粉</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-bubble" data-color="black" style="background: #2D2D2D;"></div>
+                        <div class="color-name">经典黑</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-bubble" data-color="gray" style="background: #999999;"></div>
+                        <div class="color-name">质感灰</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-bubble" data-color="denim" style="background: #5C7B9B;"></div>
+                        <div class="color-name">牛仔蓝</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-bubble" data-color="green" style="background: #98D8AA;"></div>
+                        <div class="color-name">薄荷绿</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-bubble" data-color="purple" style="background: #DDA0DD;"></div>
+                        <div class="color-name">薰衣草紫</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-bubble" data-color="yellow" style="background: #FFE066;"></div>
+                        <div class="color-name">活力黄</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-bubble" data-color="orange" style="background: #FFA94D;"></div>
+                        <div class="color-name">活力橙</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-bubble" data-color="red" style="background: #FF6B6B;"></div>
+                        <div class="color-name">热情红</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-bubble" data-color="brown" style="background: #A98467;"></div>
+                        <div class="color-name">温暖棕</div>
+                    </div>
+                </div>
+                <div class="color-count">已选择 <span id="colorCount">0</span> / 3 个颜色</div>
+            </div>
+        </div>
+
+        <!-- 游戏3：风格偏好 -->
+        <div class="page game-page" id="game3Page">
+            <button class="back-btn" id="back3">← 返回</button>
+            <div class="game-header">
+                <div class="progress-container">
+                    <div class="progress-steps">
+                        <div class="step-dot completed" id="step1"></div>
+                        <div class="step-dot completed" id="step2"></div>
+                        <div class="step-dot active" id="step3"></div>
+                        <div class="step-dot" id="step4"></div>
+                        <div class="step-dot" id="step5"></div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+                <div class="game-story">
+                    <div class="story-emoji">✨</div>
+                    <p class="story-content">每个人都有自己独特的审美偏好。你喜欢舒适的面料，还是追求潮流的款式？这些选择都在悄悄定义你的穿搭风格...</p>
+                </div>
+                
+                <h2 class="game-title">你的风格偏好</h2>
+                <p class="game-subtitle">选择你最喜欢的风格元素，每题选1-3个</p>
+            </div>
+            
+            <div class="style-prefs-container">
+                <div class="pref-section">
+                    <h3 class="pref-title"><span class="pref-title-icon">👗</span>服装风格</h3>
+                    <div class="pref-options" data-type="style">
+                        <div class="pref-option" data-value="casual">休闲随性</div>
+                        <div class="pref-option" data-value="elegant">优雅气质</div>
+                        <div class="pref-option" data-value="cute">甜美可爱</div>
+                        <div class="pref-option" data-value="cool">酷炫个性</div>
+                        <div class="pref-option" data-value="minimal">简约高级</div>
+                        <div class="pref-option" data-value="vintage">复古怀旧</div>
+                        <div class="pref-option" data-value="sporty">运动活力</div>
+                        <div class="pref-option" data-value="fashion">时尚潮流</div>
+                    </div>
+                </div>
+                
+                <div class="pref-section">
+                    <h3 class="pref-title"><span class="pref-title-icon">✨</span>穿搭重点</h3>
+                    <div class="pref-options" data-type="focus">
+                        <div class="pref-option" data-value="comfort">舒适第一</div>
+                        <div class="pref-option" data-value="style">风格至上</div>
+                        <div class="pref-option" data-value="color">色彩搭配</div>
+                        <div class="pref-option" data-value="detail">细节精致</div>
+                        <div class="pref-option" data-value="brand">品牌质感</div>
+                        <div class="pref-option" data-value="trend">紧跟潮流</div>
+                    </div>
+                </div>
+                
+                <div class="pref-section">
+                    <h3 class="pref-title"><span class="pref-title-icon">💎</span>喜爱面料</h3>
+                    <div class="pref-options" data-type="fabric">
+                        <div class="pref-option" data-value="cotton">棉麻自然</div>
+                        <div class="pref-option" data-value="knit">针织柔软</div>
+                        <div class="pref-option" data-value="denim">牛仔休闲</div>
+                        <div class="pref-option" data-value="silk">丝质顺滑</div>
+                        <div class="pref-option" data-value="leather">皮革质感</div>
+                        <div class="pref-option" data-value="suede">麂皮复古</div>
+                    </div>
+                </div>
+                
+                <button class="continue-btn" id="continueBtn" disabled>继续下一步</button>
+            </div>
+        </div>
+
+        <!-- 游戏4：拖拽搭配 -->
+        <div class="page game-page" id="game4Page">
+            <button class="back-btn" id="back4">← 返回</button>
+            <div class="game-header">
+                <div class="progress-container">
+                    <div class="progress-steps">
+                        <div class="step-dot completed" id="step1"></div>
+                        <div class="step-dot completed" id="step2"></div>
+                        <div class="step-dot completed" id="step3"></div>
+                        <div class="step-dot active" id="step4"></div>
+                        <div class="step-dot" id="step5"></div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="game-story">
+                    <div class="story-emoji">👗</div>
+                    <p class="story-content">现在，让我们来到最有趣的部分！你面前有一整个衣橱，从上衣到裤子再到鞋子，用你的审美将它们自由搭配，创造出专属你的穿搭风格...</p>
+                </div>
+                
+                <h2 class="game-title">整理你的衣橱</h2>
+                <p class="game-subtitle">点击选择服饰，完成你的理想搭配</p>
+            </div>
+            
+            <div class="wardrobe-container">
+                <div class="wardrobe-zones">
+                    <div class="wardrobe-zone" data-zone="top">
+                        <div class="zone-label">👕 上衣区</div>
+                    </div>
+                    <div class="wardrobe-zone" data-zone="bottom">
+                        <div class="zone-label">👖 裤子区</div>
+                    </div>
+                    <div class="wardrobe-zone" data-zone="shoes">
+                        <div class="zone-label">👟 鞋子区</div>
+                    </div>
+                    <div class="wardrobe-zone" data-zone="accessory">
+                        <div class="zone-label">✨ 饰品区</div>
+                    </div>
+                </div>
+                
+                <div class="clothes-selection">
+                    <!-- 上衣区 -->
+                    <div class="clothes-section">
+                    <div class="section-label">👕 上衣</div>
+                    <div class="clothes-grid">
+                        <div class="clothes-card" data-type="top" data-item="blouse">
+                            <div class="clothes-icon">👚</div>
+                            <div class="clothes-name">雪纺衬衫</div>
+                        </div>
+                        <div class="clothes-card" data-type="top" data-item="knit">
+                            <div class="clothes-icon">🧶</div>
+                            <div class="clothes-name">针织毛衣</div>
+                        </div>
+                        <div class="clothes-card" data-type="top" data-item="hoodie">
+                            <div class="clothes-icon">🧥</div>
+                            <div class="clothes-name">连帽卫衣</div>
+                        </div>
+                        <div class="clothes-card" data-type="top" data-item="tee">
+                            <div class="clothes-icon">👕</div>
+                            <div class="clothes-name">T恤</div>
+                        </div>
+                        <div class="clothes-card" data-type="top" data-item="cardigan">
+                            <div class="clothes-icon">🧥</div>
+                            <div class="clothes-name">开衫外套</div>
+                        </div>
+                        <div class="clothes-card" data-type="top" data-item="shirt">
+                            <div class="clothes-icon">👔</div>
+                            <div class="clothes-name">休闲衬衫</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="top" data-item="sweatshirt">
+                            <div class="clothes-icon">👕</div>
+                            <div class="clothes-name">套头卫衣</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="top" data-item="jacket">
+                            <div class="clothes-icon">🧥</div>
+                            <div class="clothes-name">外套</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 下装区 -->
+                <div class="clothes-section">
+                    <div class="section-label">👖 下装</div>
+                    <div class="clothes-grid">
+                        <div class="clothes-card" draggable="true" data-type="bottom" data-item="skirt">
+                            <div class="clothes-icon">👗</div>
+                            <div class="clothes-name">百褶裙</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="bottom" data-item="jeans">
+                            <div class="clothes-icon">👖</div>
+                            <div class="clothes-name">牛仔裤</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="bottom" data-item="wide">
+                            <div class="clothes-icon">👖</div>
+                            <div class="clothes-name">阔腿裤</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="bottom" data-item="shorts">
+                            <div class="clothes-icon">🩳</div>
+                            <div class="clothes-name">短裤</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="bottom" data-item="leggings">
+                            <div class="clothes-icon">👖</div>
+                            <div class="clothes-name">紧身裤</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="bottom" data-item="cargo">
+                            <div class="clothes-icon">🩳</div>
+                            <div class="clothes-name">工装裤</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="bottom" data-item="chino">
+                            <div class="clothes-icon">👖</div>
+                            <div class="clothes-name">休闲裤</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="bottom" data-item="sweatpants">
+                            <div class="clothes-icon">👖</div>
+                            <div class="clothes-name">卫裤</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 鞋子区 -->
+                <div class="clothes-section">
+                    <div class="section-label">👟 鞋子</div>
+                    <div class="clothes-grid">
+                        <div class="clothes-card" draggable="true" data-type="shoes" data-item="heels">
+                            <div class="clothes-icon">👠</div>
+                            <div class="clothes-name">高跟鞋</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="shoes" data-item="platform">
+                            <div class="clothes-icon">🥿</div>
+                            <div class="clothes-name">厚底鞋</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="shoes" data-item="boots">
+                            <div class="clothes-icon">👢</div>
+                            <div class="clothes-name">马丁靴</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="shoes" data-item="sneakers">
+                            <div class="clothes-icon">👟</div>
+                            <div class="clothes-name">运动鞋</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="shoes" data-item="loafer">
+                            <div class="clothes-icon">👞</div>
+                            <div class="clothes-name">乐福鞋</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="shoes" data-item="gdt">
+                            <div class="clothes-icon">👞</div>
+                            <div class="clothes-name">德训鞋</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="shoes" data-item="casual">
+                            <div class="clothes-icon">👞</div>
+                            <div class="clothes-name">休闲皮鞋</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="shoes" data-item="sandals">
+                            <div class="clothes-icon">🩴</div>
+                            <div class="clothes-name">凉鞋</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 装饰品区 -->
+                <div class="clothes-section">
+                    <div class="section-label">✨ 装饰品</div>
+                    <div class="clothes-grid">
+                        <div class="clothes-card" draggable="true" data-type="accessory" data-item="cap">
+                            <div class="clothes-icon">🧢</div>
+                            <div class="clothes-name">棒球帽</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="accessory" data-item="beanie">
+                            <div class="clothes-icon">🧶</div>
+                            <div class="clothes-name">针织帽</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="accessory" data-item="headphones">
+                            <div class="clothes-icon">🎧</div>
+                            <div class="clothes-name">耳机</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="accessory" data-item="necklace">
+                            <div class="clothes-icon">💎</div>
+                            <div class="clothes-name">项链</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="accessory" data-item="bracelet">
+                            <div class="clothes-icon">✨</div>
+                            <div class="clothes-name">手链</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="accessory" data-item="watch">
+                            <div class="clothes-icon">⌚</div>
+                            <div class="clothes-name">手表</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="accessory" data-item="glasses">
+                            <div class="clothes-icon">👓</div>
+                            <div class="clothes-name">眼镜</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="accessory" data-item="sunglasses">
+                            <div class="clothes-icon">🕶️</div>
+                            <div class="clothes-name">墨镜</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="accessory" data-item="bag">
+                            <div class="clothes-icon">👜</div>
+                            <div class="clothes-name">包包</div>
+                        </div>
+                        <div class="clothes-card" draggable="true" data-type="accessory" data-item="backpack">
+                            <div class="clothes-icon">🎒</div>
+                            <div class="clothes-name">背包</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="wardrobe-actions">
+                    <button class="continue-btn" id="wardrobeCompleteBtn" disabled>完成搭配</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div class="page result-page" id="resultPage">
+            <div class="result-container">
+                <div class="result-header">
+                    <h2 class="result-title">✨ 你的穿搭人格</h2>
+                    <div class="style-badge" id="styleType">校园元气风</div>
+                    <div class="match-score" id="matchScore">92%</div>
+                    <div class="match-label">与你的匹配度</div>
+                </div>
+                
+                <div class="style-description" id="styleDesc">
+                    你喜欢清新自然的风格，擅长用基础款打造活力满满的校园穿搭。简约而不简单，是你的穿搭哲学。
+                </div>
+                
+                <!-- 风格分析 -->
+                <div class="analysis-section">
+                    <h3 class="analysis-title">📊 风格分析</h3>
+                    <div class="analysis-grid" id="analysisGrid">
+                        <div class="analysis-item">
+                            <div class="analysis-item-icon">🌈</div>
+                            <div class="analysis-item-label">色彩偏好</div>
+                            <div class="analysis-item-value" id="analysisColor">柔和</div>
+                        </div>
+                        <div class="analysis-item">
+                            <div class="analysis-item-icon">👗</div>
+                            <div class="analysis-item-label">版型喜好</div>
+                            <div class="analysis-item-value" id="analysisFit">宽松</div>
+                        </div>
+                        <div class="analysis-item">
+                            <div class="analysis-item-icon">💎</div>
+                            <div class="analysis-item-label">风格关键词</div>
+                            <div class="analysis-item-value" id="analysisKeyword">活力</div>
+                        </div>
+                        <div class="analysis-item">
+                            <div class="analysis-item-icon">⭐</div>
+                            <div class="analysis-item-label">个性指数</div>
+                            <div class="analysis-item-value" id="analysisPersonality">85%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 推荐商品 -->
+                <div class="products-section">
+                    <h3 class="section-title">🛍️ 推荐单品</h3>
+                    <div class="products-grid" id="productsGrid"></div>
+                </div>
+                
+                <!-- AI点评 -->
+                <div class="ai-comment-section">
+                    <div class="ai-header">
+                        <div class="ai-icon">🤖</div>
+                        <span class="ai-label">AI穿搭顾问</span>
+                    </div>
+                    <div class="ai-text" id="aiComment">
+                        <span id="aiTextContent"></span><span class="typing-cursor" id="typingCursor" style="display: none;"></span>
+                    </div>
+                </div>
+                
+                <!-- 推荐搭配 -->
+                <div class="outfit-suggestions">
+                    <h3 class="section-title">👕 推荐搭配</h3>
+                    <div class="outfit-card">
+                        <div class="outfit-title">推荐造型 #1</div>
+                        <div class="outfit-items" id="outfit1"></div>
+                    </div>
+                    <div class="outfit-card">
+                        <div class="outfit-title">推荐造型 #2</div>
+                        <div class="outfit-items" id="outfit2"></div>
+                    </div>
+                </div>
+                
+                <!-- 海报 -->
+                <div class="poster-section">
+                    <h3 class="section-title">📸 分享海报</h3>
+                    <div class="poster-preview">
+                        <div class="poster-logo">🎀</div>
+                        <div class="poster-title" id="posterTitle">校园元气风</div>
+                        <div class="poster-tags" id="posterTags"></div>
+                        <div class="poster-outfit" id="posterOutfit"></div>
+                        <div class="poster-footer">SANFU STYLE LAB</div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn" id="savePosterBtn">保存图片</button>
+                        <button class="action-btn secondary" id="restartBtn">再测一次</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 历史记录页面 -->
+        <div class="page history-page" id="historyPage">
+            <button class="back-btn" id="backHistory">← 返回</button>
+            <div class="history-header">
+                <h2 class="history-title">测试历史</h2>
+            </div>
+            <div class="history-list" id="historyList"></div>
+        </div>
+    </div>
+
+    <script>
+        // 音频控制
+        const bgm = document.getElementById('bgm');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        let isMusicPlaying = false;
+        let hasUserInteracted = false;
+        
+        // 创建点击音效
+        const clickSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3');
+        clickSound.volume = 0.3;
+        
+        function playClickSound() { if(new URLSearchParams(location.search).get("mode")==="auto")return;
+            if (!hasUserInteracted) {
+                hasUserInteracted = true;
+            }
+            clickSound.currentTime = 0;
+            clickSound.play().catch(() => {});
+        }
+        
+        function toggleMusic() {
+            hasUserInteracted = true;
+            if (isMusicPlaying) {
+                bgm.pause();
+                musicIcon.textContent = '🎵';
+                musicBtn.classList.remove('active');
+            } else {
+                bgm.volume = 0.3;
+                bgm.play().catch(() => {});
+                musicIcon.textContent = '🎶';
+                musicBtn.classList.add('active');
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+        
+        // 页面第一次交互时尝试播放音乐
+        document.addEventListener('DOMContentLoaded', () => {
+            // 为所有按钮添加点击音效和交互标记
+            document.querySelectorAll('button, .scene-card, .color-item, .pref-option, .clothes-card, .zone-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    playClickSound();
+                });
+            });
+            
+            // 监听页面任意点击
+            document.addEventListener('click', () => {
+                if (!hasUserInteracted) {
+                    hasUserInteracted = true;
+                }
+            }, { once: true });
+        });
+        
+        // 状态管理
+        const state = {
+            scene: null,
+            colors: [],
+            stylePrefs: {
+                style: [],
+                focus: [],
+                fabric: []
+            },
+            outfit: {
+                top: null,
+                bottom: null,
+                shoes: null,
+                accessory: null
+            },
+            currentStep: 1,
+            history: []
+        };
+
+        // 穿搭人格数据
+        const stylePersonalities = {
+            campus: {
+                name: '校园元气风',
+                description: '你喜欢清新自然的风格，擅长用基础款打造活力满满的校园穿搭。简约而不简单，是你的穿搭哲学。',
+                matchScore: 92,
+                colorAnalysis: '柔和',
+                fitAnalysis: '宽松',
+                keyword: '活力',
+                personality: 85,
+                tags: ['青春', '活力', '简约'],
+                products: [
+                    { icon: '👕', name: '基础款T恤', price: '¥99', tag: '必入款' },
+                    { icon: '👖', name: '直筒牛仔裤', price: '¥199', tag: '百搭王' },
+                    { icon: '👟', name: '小白鞋', price: '¥299', tag: '经典款' },
+                    { icon: '🧥', name: '连帽卫衣', price: '¥259', tag: '人气款' }
+                ],
+                outfits: [
+                    ['👕', '👖', '👟'],
+                    ['🧥', '🩳', '👟']
+                ],
+                aiComment: '你的穿搭非常适合学生党！简约的配色和舒适的版型，无论是上课还是约会都很合适。建议可以尝试一些亮色的配饰点缀，会让整体造型更加生动活泼。'
+            },
+            cafe: {
+                name: '温柔慵懒风',
+                description: '你偏爱舒适又有格调的风格，喜欢用柔软的面料营造治愈系氛围。温柔中不失个性，是你的穿搭标签。',
+                matchScore: 88,
+                colorAnalysis: '温暖',
+                fitAnalysis: '宽松',
+                keyword: '慵懒',
+                personality: 78,
+                tags: ['温柔', '慵懒', '治愈'],
+                products: [
+                    { icon: '🧶', name: '针织开衫', price: '¥259', tag: '温柔感' },
+                    { icon: '👗', name: '针织半裙', price: '¥199', tag: '优雅款' },
+                    { icon: '🥿', name: '穆勒拖鞋', price: '¥299', tag: '慵懒感' },
+                    { icon: '👜', name: '编织包包', price: '¥199', tag: '文艺风' }
+                ],
+                outfits: [
+                    ['🧶', '👗', '🥿'],
+                    ['👚', '🩳', '🥿']
+                ],
+                aiComment: '你的选择非常有品味！温暖的配色和柔软的面料，营造出一种令人向往的慵懒感。建议可以尝试层次穿搭，增加一些视觉深度，会让整体造型更加有质感。'
+            },
+            concert: {
+                name: '酷飒潮流风',
+                description: '你敢于尝试不同风格，喜欢用大胆的配色和个性的单品打造吸睛造型。自信是你最好的穿搭单品。',
+                matchScore: 95,
+                colorAnalysis: '大胆',
+                fitAnalysis: '个性',
+                keyword: '潮流',
+                personality: 95,
+                tags: ['酷飒', '个性', '潮流'],
+                products: [
+                    { icon: '🎽', name: '机能风马甲', price: '¥299', tag: '潮酷款' },
+                    { icon: '👖', name: '工装裤', price: '¥259', tag: '酷飒感' },
+                    { icon: '👢', name: '马丁靴', price: '¥399', tag: '百搭王' },
+                    { icon: '🧢', name: '鸭舌帽', price: '¥99', tag: '加分项' }
+                ],
+                outfits: [
+                    ['🎽', '👖', '👢'],
+                    ['🧥', '🩳', '👢']
+                ],
+                aiComment: '你的穿搭品味太棒了！大胆的配色和个性的单品，展现出你独特的个性。建议可以多关注时尚趋势，但也要保持自己的风格，穿出属于你自己的味道。'
+            },
+            night: {
+                name: '精致都市风',
+                description: '你追求精致又有型的穿搭，善于用简约的单品搭配出高级感。低调中透露着品味，是你的穿搭精髓。',
+                matchScore: 90,
+                colorAnalysis: '高级',
+                fitAnalysis: '修身',
+                keyword: '精致',
+                personality: 90,
+                tags: ['高级', '精致', '都市'],
+                products: [
+                    { icon: '🧥', name: '西装外套', price: '¥399', tag: '高级感' },
+                    { icon: '👚', name: '缎面衬衫', price: '¥259', tag: '精致款' },
+                    { icon: '👠', name: '高跟鞋', price: '¥399', tag: '气场款' },
+                    { icon: '👜', name: '链条包包', price: '¥299', tag: '点睛笔' }
+                ],
+                outfits: [
+                    ['🧥', '👚', '👠'],
+                    ['👚', '👖', '👠']
+                ],
+                aiComment: '你的穿搭非常有品味！简约中透露着精致，很适合都市女孩的日常和约会。建议可以尝试一些珍珠配饰，会让整体造型更加优雅，女人味十足。'
+            },
+            work: {
+                name: '优雅通勤风',
+                description: '你适合简约干练的风格，善于用基础单品打造专业又不失时尚的职场穿搭。简约即高级，是你的穿搭态度。',
+                matchScore: 89,
+                colorAnalysis: '经典',
+                fitAnalysis: '修身',
+                keyword: '优雅',
+                personality: 85,
+                tags: ['简约', '干练', '优雅'],
+                products: [
+                    { icon: '🧥', name: '通勤西装', price: '¥399', tag: '职场款' },
+                    { icon: '👖', name: '烟管裤', price: '¥259', tag: '显瘦款' },
+                    { icon: '👞', name: '乐福鞋', price: '¥299', tag: '经典款' },
+                    { icon: '👜', name: '托特包', price: '¥299', tag: '实用款' }
+                ],
+                outfits: [
+                    ['🧥', '👚', '👞'],
+                    ['👚', '👖', '👞']
+                ],
+                aiComment: '你的穿搭非常适合职场！简约干练又不失时尚感，无论是上班还是下班都很合适。建议可以尝试一些丝巾配饰，为整体造型增加一些亮点，展现你的品味。'
+            },
+            date: {
+                name: '甜美浪漫风',
+                description: '你偏爱温柔甜美的风格，喜欢用柔和的色彩营造浪漫氛围。甜美中不失高级，是你的穿搭秘诀。',
+                matchScore: 93,
+                colorAnalysis: '柔和',
+                fitAnalysis: '柔美',
+                keyword: '浪漫',
+                personality: 90,
+                tags: ['甜美', '浪漫', '温柔'],
+                products: [
+                    { icon: '👗', name: '连衣裙', price: '¥299', tag: '约会款' },
+                    { icon: '👚', name: '雪纺衬衫', price: '¥199', tag: '温柔感' },
+                    { icon: '🥿', name: '单鞋', price: '¥299', tag: '优雅款' },
+                    { icon: '💍', name: '珍珠项链', price: '¥99', tag: '加分项' }
+                ],
+                outfits: [
+                    ['👗', '🥿', '💍'],
+                    ['👚', '👖', '🥿']
+                ],
+                aiComment: '你的穿搭太甜美了！柔和的配色和优雅的款式，完美展现了你的女人味。建议可以尝试一些层次感的穿搭，增加一些视觉深度，会让整体造型更加精致。'
+            }
+        };
+
+        // 页面切换
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+                page.style.display = 'none';
+            });
+            const targetPage = document.getElementById(pageId);
+            targetPage.style.display = 'block';
+            targetPage.classList.add('active');
+            setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 100);
+        }
+
+        // 更新进度条
+        function updateProgress(step) {
+            state.currentStep = step;
+            const steps = document.querySelectorAll('.step-dot');
+            const progressFill = document.querySelector('.progress-fill');
+            
+            steps.forEach((s, index) => {
+                s.classList.remove('active', 'completed');
+                if (index + 1 < step) s.classList.add('completed');
+                else if (index + 1 === step) s.classList.add('active');
+            });
+            
+            if (progressFill) {
+                progressFill.style.width = (step * 20) + '%';
+            }
+        }
+
+        // 场景选择
+        document.querySelectorAll('.scene-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.scene-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                state.scene = card.dataset.scene;
+                
+                setTimeout(() => {
+                    showPage('game2Page');
+                    updateProgress(2);
+                }, 400);
+            });
+        });
+
+        // 颜色选择
+        document.querySelectorAll('.color-bubble').forEach(bubble => {
+            bubble.addEventListener('click', () => {
+                const color = bubble.dataset.color;
+                
+                if (bubble.classList.contains('selected')) {
+                    bubble.classList.remove('selected');
+                    state.colors = state.colors.filter(c => c !== color);
+                } else if (state.colors.length < 3) {
+                    bubble.classList.add('selected');
+                    state.colors.push(color);
+                }
+                
+                document.getElementById('colorCount').textContent = state.colors.length;
+                
+                if (state.colors.length === 3) {
+                    setTimeout(() => {
+                        showPage('game3Page');
+                        updateProgress(3);
+                    }, 500);
+                }
+            });
+        });
+
+        // 风格偏好选择
+        document.querySelectorAll('.pref-option').forEach(option => {
+            option.addEventListener('click', () => {
+                const type = option.parentElement.dataset.type;
+                const value = option.dataset.value;
+                
+                if (option.classList.contains('selected')) {
+                    option.classList.remove('selected');
+                    state.stylePrefs[type] = state.stylePrefs[type].filter(v => v !== value);
+                } else if (state.stylePrefs[type].length < 3) {
+                    option.classList.add('selected');
+                    state.stylePrefs[type].push(value);
+                }
+                
+                checkPrefsComplete();
+            });
+        });
+
+        function checkPrefsComplete() {
+            const hasStyle = state.stylePrefs.style.length > 0;
+            const hasFocus = state.stylePrefs.focus.length > 0;
+            const hasFabric = state.stylePrefs.fabric.length > 0;
+            
+            document.getElementById('continueBtn').disabled = !(hasStyle && hasFocus && hasFabric);
+        }
+
+        document.getElementById('continueBtn').addEventListener('click', () => {
+            showPage('game4Page');
+            updateProgress(4);
+        });
+
+        // 点击选择功能
+        document.querySelectorAll('.clothes-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const itemType = card.dataset.type;
+                const itemValue = card.dataset.item;
+                const itemName = card.querySelector('.clothes-name').textContent;
+                const itemIcon = card.querySelector('.clothes-icon').textContent;
+
+                // 找到对应的区域
+                const zone = document.querySelector(`.wardrobe-zone[data-zone="${itemType}"]`);
+                
+                if (zone) {
+                    // 检查该区域是否已经有物品
+                    const existingItem = zone.querySelector('.zone-item');
+                    if (existingItem) {
+                        existingItem.remove();
+                    }
+
+                    // 添加新物品
+                    const zoneItem = document.createElement('div');
+                    zoneItem.className = 'zone-item';
+                    zoneItem.innerHTML = `${itemIcon} ${itemName}`;
+                    zone.appendChild(zoneItem);
+
+                    // 标记卡片为已选择
+                    document.querySelectorAll('.clothes-card').forEach(c => {
+                        if (c.dataset.type === itemType) {
+                            c.classList.remove('placed');
+                        }
+                    });
+                    card.classList.add('placed');
+
+                    // 保存选择
+                    state.outfit[itemType] = { value: itemValue, name: itemName, icon: itemIcon };
+
+                    // 检查是否完成所有选择
+                    checkWardrobeComplete();
+                }
+            });
+        });
+
+        function checkWardrobeComplete() {
+            const hasTop = !!state.outfit.top;
+            const hasBottom = !!state.outfit.bottom;
+            const hasShoes = !!state.outfit.shoes;
+            const hasAccessory = !!state.outfit.accessory;
+
+            const completeBtn = document.getElementById('wardrobeCompleteBtn');
+            if (completeBtn) {
+                completeBtn.disabled = !(hasTop && hasBottom && hasShoes);
+            }
+        }
+
+        document.getElementById('wardrobeCompleteBtn').addEventListener('click', () => {
+            showPage('resultPage');
+            updateProgress(5);
+            generateResult();
+        });
+
+        // 生成结果
+        function showResult() {
+            let personality = 'campus';
+            if (state.scene === 'cafe') personality = 'cafe';
+            else if (state.scene === 'concert') personality = 'concert';
+            else if (state.scene === 'night') personality = 'night';
+            else if (state.scene === 'work') personality = 'work';
+            else if (state.scene === 'date') personality = 'date';
+
+            const data = stylePersonalities[personality];
+
+            document.getElementById('styleType').textContent = data.name;
+            document.getElementById('styleDesc').textContent = data.description;
+            document.getElementById('matchScore').textContent = data.matchScore + '%';
+            document.getElementById('analysisColor').textContent = data.colorAnalysis;
+            document.getElementById('analysisFit').textContent = data.fitAnalysis;
+            document.getElementById('analysisKeyword').textContent = data.keyword;
+            document.getElementById('analysisPersonality').textContent = data.personality + '%';
+            document.getElementById('posterTitle').textContent = data.name;
+
+            const tagsHtml = data.tags.map(tag => `<div class="poster-tag">${tag}</div>`).join('');
+            document.getElementById('posterTags').innerHTML = tagsHtml;
+
+            const posterItems = data.outfits[0].map(icon => `<div class="poster-item">${icon}</div>`).join('');
+            document.getElementById('posterOutfit').innerHTML = posterItems;
+
+            const productsHtml = data.products.map(p => `
+                <div class="product-card">
+                    <div class="product-image">${p.icon}</div>
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-price">${p.price}</div>
+                    <div class="product-tag">${p.tag}</div>
+                </div>
+            `).join('');
+            document.getElementById('productsGrid').innerHTML = productsHtml;
+
+            const outfit1Html = data.outfits[0].map(icon => `<div class="outfit-item">${icon}</div>`).join('');
+            const outfit2Html = data.outfits[1].map(icon => `<div class="outfit-item">${icon}</div>`).join('');
+            document.getElementById('outfit1').innerHTML = outfit1Html;
+            document.getElementById('outfit2').innerHTML = outfit2Html;
+
+            showPage('resultPage');
+            updateProgress(5);
+
+            typeWriter(data.aiComment);
+
+            saveToHistory(data);
+        }
+
+        function typeWriter(text) {
+            const textEl = document.getElementById('aiTextContent');
+            const cursorEl = document.getElementById('typingCursor');
+            let index = 0;
+            
+            cursorEl.style.display = 'inline';
+            
+            const typing = setInterval(() => {
+                if (index < text.length) {
+                    textEl.textContent += text.charAt(index);
+                    index++;
+                } else {
+                    clearInterval(typing);
+                    cursorEl.style.display = 'none';
+                }
+            }, 30);
+        }
+
+        function saveToHistory(data) {
+            const historyData = {
+                time: new Date().toLocaleString('zh-CN'),
+                style: data.name,
+                match: data.matchScore,
+                personality: data
+            };
+
+            let history = JSON.parse(localStorage.getItem('cc-portfolio-demo-sanfuHistory') || '[]');
+            history.unshift(historyData);
+            if (history.length > 10) history = history.slice(0, 10);
+            localStorage.setItem('cc-portfolio-demo-sanfuHistory', JSON.stringify(history));
+
+            updateHistoryButton();
+        }
+
+        function updateHistoryButton() {
+            const history = JSON.parse(localStorage.getItem('cc-portfolio-demo-sanfuHistory') || '[]');
+            if (history.length > 0) {
+                document.getElementById('historyBtn').style.display = 'inline-block';
+            }
+        }
+
+        function renderHistory() {
+            const history = JSON.parse(localStorage.getItem('cc-portfolio-demo-sanfuHistory') || '[]');
+            const historyList = document.getElementById('historyList');
+
+            if (history.length === 0) {
+                historyList.innerHTML = '<div class="history-empty">暂无测试记录</div>';
+                return;
+            }
+
+            const historyHtml = history.map((item, index) => `
+                <div class="history-item" data-index="${index}">
+                    <div class="history-item-header">
+                        <div class="history-style">${item.style}</div>
+                        <div class="history-date">${item.time}</div>
+                    </div>
+                    <div class="history-match">${item.match}%</div>
+                </div>
+            `).join('');
+
+            historyList.innerHTML = historyHtml;
+        }
+
+        // 返回按钮
+        document.getElementById('back1').addEventListener('click', () => {
+            showPage('homePage');
+            resetState();
+        });
+
+        document.getElementById('back2').addEventListener('click', () => {
+            showPage('game1Page');
+            updateProgress(1);
+        });
+
+        document.getElementById('back3').addEventListener('click', () => {
+            showPage('game2Page');
+            updateProgress(2);
+        });
+
+        document.getElementById('back4').addEventListener('click', () => {
+            showPage('game3Page');
+            updateProgress(3);
+        });
+
+        document.getElementById('backHistory').addEventListener('click', () => {
+            showPage('homePage');
+        });
+
+        // 开始测试
+        document.getElementById('startBtn').addEventListener('click', () => {
+            resetState();
+            showPage('game1Page');
+            updateProgress(1);
+        });
+
+        // 历史记录
+        document.getElementById('historyBtn').addEventListener('click', () => {
+            renderHistory();
+            showPage('historyPage');
+        });
+
+        document.getElementById('historyList').addEventListener('click', (e) => {
+            const item = e.target.closest('.history-item');
+            if (item) {
+                const index = parseInt(item.dataset.index);
+                const history = JSON.parse(localStorage.getItem('cc-portfolio-demo-sanfuHistory') || '[]');
+                const historyItem = history[index];
+                
+                if (historyItem && historyItem.personality) {
+                    const data = historyItem.personality;
+                    
+                    document.getElementById('styleType').textContent = data.name;
+                    document.getElementById('styleDesc').textContent = data.description;
+                    document.getElementById('matchScore').textContent = data.matchScore + '%';
+                    document.getElementById('analysisColor').textContent = data.colorAnalysis;
+                    document.getElementById('analysisFit').textContent = data.fitAnalysis;
+                    document.getElementById('analysisKeyword').textContent = data.keyword;
+                    document.getElementById('analysisPersonality').textContent = data.personality + '%';
+                    document.getElementById('posterTitle').textContent = data.name;
+                    
+                    const tagsHtml = data.tags.map(tag => `<div class="poster-tag">${tag}</div>`).join('');
+                    document.getElementById('posterTags').innerHTML = tagsHtml;
+                    
+                    const posterItems = data.outfits[0].map(icon => `<div class="poster-item">${icon}</div>`).join('');
+                    document.getElementById('posterOutfit').innerHTML = posterItems;
+                    
+                    const productsHtml = data.products.map(p => `
+                        <div class="product-card">
+                            <div class="product-image">${p.icon}</div>
+                            <div class="product-name">${p.name}</div>
+                            <div class="product-price">${p.price}</div>
+                            <div class="product-tag">${p.tag}</div>
+                        </div>
+                    `).join('');
+                    document.getElementById('productsGrid').innerHTML = productsHtml;
+                    
+                    const outfit1Html = data.outfits[0].map(icon => `<div class="outfit-item">${icon}</div>`).join('');
+                    const outfit2Html = data.outfits[1].map(icon => `<div class="outfit-item">${icon}</div>`).join('');
+                    document.getElementById('outfit1').innerHTML = outfit1Html;
+                    document.getElementById('outfit2').innerHTML = outfit2Html;
+                    
+                    document.getElementById('aiTextContent').textContent = '';
+                    showPage('resultPage');
+                    updateProgress(5);
+                    typeWriter(data.aiComment);
+                }
+            }
+        });
+
+        // 保存海报
+        document.getElementById('savePosterBtn').addEventListener('click', () => {
+            alert('海报已保存到相册！（开发中功能）');
+        });
+
+        // 再测一次
+        document.getElementById('restartBtn').addEventListener('click', () => {
+            resetState();
+            showPage('homePage');
+        });
+
+        function resetState() {
+            state.scene = null;
+            state.colors = [];
+            state.stylePrefs = { style: [], focus: [], fabric: [] };
+            state.outfit = { top: null, bottom: null, shoes: null };
+            state.currentStep = 1;
+
+            document.querySelectorAll('.scene-card').forEach(c => c.classList.remove('selected'));
+            document.querySelectorAll('.color-bubble').forEach(b => b.classList.remove('selected'));
+            document.querySelectorAll('.pref-option').forEach(o => o.classList.remove('selected'));
+            document.querySelectorAll('.clothes-card').forEach(c => c.classList.remove('placed'));
+            document.querySelectorAll('.zone-item').forEach(i => i.remove());
+            document.getElementById('colorCount').textContent = '0';
+            document.getElementById('continueBtn').disabled = true;
+            document.getElementById('aiTextContent').textContent = '';
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHistoryButton();
+        });
+    </script>
+<script src="../walkthrough.js"></script></body>
+</html>

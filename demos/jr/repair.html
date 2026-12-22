@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JR挑片铺 · 恢复访问</title>
+<style>
+  body { color-scheme: light dark; background: Canvas; color: CanvasText; font: 16px/1.7 system-ui; max-width: 32rem; margin: 14vh auto; padding: 1rem; }
+  button { font: inherit; padding: .4rem 1rem; }
+</style>
+<h1>JR挑片铺</h1>
+<p id="status" role="status">正在更新离线页面，完成后会自动打开相册。</p>
+<button hidden onclick="location.reload()">重试</button>
+<script>
+async function recover() {
+  if ('serviceWorker' in navigator) {
+    const registration = await navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'});
+    await registration.update();
+    const end = Date.now() + 30000;
+    while (Date.now() < end) {
+      registration.waiting?.postMessage('apply-update');
+      if (registration.active?.state === 'activated' && !registration.installing && !registration.waiting) {
+        const home = await caches.match(registration.scope);
+        if (home?.ok && !home.redirected) {
+          location.replace('./');
+          return;
+        }
+      }
+      await new Promise(resolve => setTimeout(resolve, 250));
+    }
+    throw Error('更新超时');
+  }
+  location.replace('./');
+}
+recover().catch(() => {
+  document.getElementById('status').textContent = '页面更新未完成，请检查网络后重试。';
+  document.querySelector('button').hidden = false;
+});
+</script>
+</html>

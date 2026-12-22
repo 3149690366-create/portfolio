@@ -1,0 +1,12 @@
+Audio assets from Mixkit, used under the Mixkit Stock Music and Sound Effects Free License:
+https://mixkit.co/license/
+
+BGM
+- Cat Walk by Arulo
+- Source: https://assets.mixkit.co/music/371/371.mp3
+- Listing: https://mixkit.co/free-stock-music/tag/fashion/
+
+Sound effects
+- UI click: https://assets.mixkit.co/active_storage/sfx/1133/1133-preview.mp3
+- UI select: https://assets.mixkit.co/active_storage/sfx/275/275-preview.mp3
+- Success: https://assets.mixkit.co/active_storage/sfx/212/212-preview.mp3

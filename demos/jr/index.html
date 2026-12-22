@@ -1,0 +1,485 @@
+<!doctype html><html data-cc-demo="jr" lang="zh"><head><meta charset="utf-8">
+<title>JR挑片铺</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171b20">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; connect-src 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<script>
+const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
+let themePreference='system';
+try{
+  const savedTheme=localStorage.getItem('jr_theme');
+  if(savedTheme==='day'||savedTheme==='night')themePreference=savedTheme;
+}catch(e){}
+function applyTheme(){
+  const theme=themePreference==='system'?(systemTheme.matches?'night':'day'):themePreference;
+  document.documentElement.dataset.theme=theme;
+}
+applyTheme();
+systemTheme.addEventListener('change',applyTheme);
+</script>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{
+  color-scheme:light;
+  --bg:#fff6ec; --card:#ffffff;
+  --header:rgba(255,251,246,.85); --overlay:rgba(246,242,238,.96);
+  --surface:#fff; --image-bg:#eef1f4; --control-bg:#fff;
+  --neutral:rgba(31,41,55,.08); --star-bg:rgba(255,255,255,.92);
+  --line:#f1dcc7; --brd:#e9c6a6;
+  --ink:#2c211c; --txt:#3a2e28; --sub:#73615b;
+  --accent:#3f8efc; --accent-d:#2f76d8; --accent-bg:rgba(63,142,252,.12);
+  --action:#2868c8; --action-hover:#2259ac; --raw-action:#4a56a8; --danger:#af432d;
+  --blue:#3e62ad; --amber:#ff9f43; --red:#b34e37;
+  --cyan:#3f8efc; --violet:#7c8cf8; --fuchsia:#7c8cf8; --orange:#ff9f43;
+  --shadow-sm:0 2px 8px rgba(120,80,40,.08);
+  --shadow-md:0 10px 24px rgba(120,80,40,.16);
+}
+:root[data-theme="night"]{
+  color-scheme:dark;
+  --bg:#15191e; --card:#242a32; --surface:#1b2027;
+  --header:rgba(28,33,40,.96); --overlay:rgba(21,25,30,.97);
+  --image-bg:#161a20; --control-bg:#292f38;
+  --neutral:rgba(221,230,242,.12); --star-bg:rgba(26,31,38,.96);
+  --line:#383f4a; --brd:#47505d;
+  --ink:#f2f4f8; --txt:#dfe4ec; --sub:#b1bac8;
+  --accent:#94baff; --accent-d:#b5ceff; --accent-bg:rgba(113,163,251,.18);
+  --action:#326bc0; --action-hover:#28589e; --raw-action:#5262af; --danger:#a84330;
+  --blue:#aab8ff; --red:#ffa38d; --orange:#f5b572;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.24);
+  --shadow-md:0 10px 24px rgba(0,0,0,.42);
+}
+:root[data-theme="night"] body{background:var(--bg)}
+body{font-family:"PingFang SC","Yuanti SC","Microsoft YaHei",sans-serif;color:var(--txt);min-height:100vh;
+  background:
+    radial-gradient(800px 520px at 12% -10%, rgba(63,142,252,.10), transparent 60%),
+    radial-gradient(800px 520px at 95% 8%, rgba(255,159,67,.12), transparent 60%),
+    var(--bg);
+  background-attachment:fixed}
+header{position:sticky;top:0;z-index:20;padding:12px 0 10px;position:relative;
+  background:var(--header);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+  border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+header::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent) 0%,var(--blue) 45%,var(--orange) 100%)}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:0 18px}
+.bar b{font-size:20px;letter-spacing:.5px;color:var(--ink);font-weight:800;display:flex;align-items:center;gap:9px}
+.bar b::before{content:"";width:13px;height:13px;border-radius:4px;
+  background:linear-gradient(135deg,var(--orange) 0 50%,var(--accent) 50% 100%);box-shadow:var(--shadow-sm)}
+.bar input{padding:9px 13px;border-radius:14px;border:1px solid var(--brd);width:280px;font-size:13px;color:var(--txt);
+  background:var(--control-bg);outline:none}
+.bar input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.bar select{padding:9px 12px;border-radius:14px;border:1px solid var(--brd);font-size:13px;color:var(--txt);background:var(--control-bg);outline:none;cursor:pointer;max-width:260px}
+.bar button{position:relative;border:1px solid var(--brd);color:var(--txt);padding:9px 16px;border-radius:14px;cursor:pointer;font-size:13px;font-weight:600;
+  background:var(--card);box-shadow:var(--shadow-sm);transition:all .18s ease}
+.bar button:hover{border-color:var(--accent);color:var(--accent);background:var(--control-bg);box-shadow:var(--shadow-md)}
+.bar button.primary{background:var(--action);border-color:var(--action);color:#fff;box-shadow:0 3px 12px rgba(63,142,252,.3)}
+.bar button.primary:hover{background:var(--action-hover);border-color:var(--action-hover);color:#fff}
+.bar button.gray{background:var(--control-bg)}
+button:focus-visible,summary:focus-visible,.bar select:focus-visible,.tools select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar button:disabled{opacity:.35;cursor:not-allowed}
+.rules{margin-top:9px;padding:0 18px;font-size:12px;color:var(--sub);line-height:1.6}
+.rules em{color:var(--cyan);font-style:normal}
+.stats{padding:12px 18px;font-size:13px;color:var(--sub);display:flex;justify-content:space-between;align-items:center;gap:12px}
+#statsTxt{font-weight:600;color:var(--ink)}
+.sess{font-size:12px;color:var(--sub);opacity:.85}
+.stats-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.btn-view{border:1px solid var(--line);background:var(--control-bg);color:var(--sub);padding:6px 13px;border-radius:12px;font-size:12px;cursor:pointer;transition:all .16s ease;white-space:nowrap}
+.tools{display:flex;align-items:center;gap:10px;padding:0 18px 4px;flex-wrap:wrap}
+.tool-search{padding:8px 13px;border-radius:14px;border:1px solid var(--brd);background:var(--control-bg);color:var(--txt);font-size:13px;width:220px;max-width:100%;outline:none}
+.tool-search:focus{border-color:var(--accent)}
+.tools select{padding:8px 11px;border-radius:14px;border:1px solid var(--brd);background:var(--control-bg);color:var(--txt);font-size:13px;outline:none;cursor:pointer}
+select option{background:var(--control-bg);color:var(--txt)}
+.tool-all{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer;margin-left:auto;white-space:nowrap}
+.tool-all input{accent-color:var(--accent);cursor:pointer}
+.tool-more{position:relative}
+.tool-more summary{display:flex;align-items:center;gap:8px;list-style:none;padding:8px 12px;border:1px solid var(--brd);border-radius:14px;background:var(--control-bg);color:var(--txt);font-size:13px;cursor:pointer}
+.tool-more summary::-webkit-details-marker{display:none}
+.tool-more[open] summary{border-color:var(--accent)}
+.tool-menu{position:absolute;right:0;top:calc(100% + 6px);display:grid;gap:10px;width:238px;max-width:calc(100vw - 36px);padding:12px;border:1px solid var(--brd);border-radius:14px;background:var(--card);box-shadow:var(--shadow-md)}
+.tool-menu label{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;font-size:12px;color:var(--sub)}
+.tool-menu-actions{display:grid;gap:5px;border-top:1px solid var(--line);padding-top:8px}
+.tool-menu-actions button{border:0;border-radius:8px;background:transparent;color:var(--txt);text-align:left;padding:8px;cursor:pointer}
+.tool-menu-actions button:hover{background:var(--neutral)}
+.tool-menu-actions .danger{color:var(--red)}
+.welcome-letter{
+  --paper:#fffaf0; --letter-ink:#372c27; --letter-muted:#6b5950; --letter-line:#e4d7c5;
+  --letter-accent:#a23f29; --letter-button:#933e2c;
+  width:min(550px,calc(100vw - 32px));max-height:calc(100vh - 32px);margin:auto;
+  padding:clamp(22px,6vw,42px);border:1px solid var(--letter-line);border-top:4px solid var(--letter-accent);
+  border-radius:12px;background:var(--paper);color:var(--letter-ink);box-shadow:0 20px 70px #0005;
+}
+:root[data-theme="night"] .welcome-letter{
+  --paper:#302a26; --letter-ink:#f3e8d9; --letter-muted:#c6b8a9; --letter-line:#5a4b41;
+  --letter-accent:#ffa189; --letter-button:#a84430;
+}
+.welcome-letter::backdrop{background:rgba(22,17,14,.62);backdrop-filter:blur(4px)}
+.welcome-letter h2{margin:0 0 20px;font-size:clamp(22px,5vw,30px);letter-spacing:.03em}
+.welcome-letter p{margin:0 0 14px;font-size:14px;line-height:1.75}
+.welcome-letter a{color:var(--letter-accent);text-underline-offset:3px;overflow-wrap:anywhere}
+.welcome-letter .signature{text-align:right;font-weight:650;color:var(--letter-accent)}
+.welcome-letter footer{border-top:1px solid var(--letter-line);padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.welcome-letter label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--letter-muted)}
+.welcome-letter input{accent-color:var(--letter-button)}
+.welcome-letter button{border:0;border-radius:8px;padding:9px 16px;background:var(--letter-button);color:#fff;font-size:14px;cursor:pointer}
+.gh .group-pick{margin-right:8px;accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+.btn-view:hover{color:var(--accent);border-color:rgba(15,118,110,.4)}
+#body.view-large .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+#body.view-large .card img,#body.view-large .card .ph{height:210px}
+#body.view-large .card .fn{font-size:12px}
+/* 大图灯箱 */
+.lightbox{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center}
+.lightbox.show{display:flex}
+.lb-mask{position:absolute;inset:0;background:rgba(4,8,18,.9);backdrop-filter:blur(18px)}
+.lb-stage{position:relative;z-index:1;max-width:min(88vw,1100px);max-height:88vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb-stage img{max-width:88vw;max-height:72vh;object-fit:contain;border-radius:14px;background:#0b1120;box-shadow:0 20px 60px rgba(0,0,0,.6);transform-origin:center;cursor:grab}
+.lb-stage img.dragging{cursor:grabbing}
+.lb-fig{display:flex;flex-direction:column;align-items:center;gap:8px}
+.lb-name{font-size:15px;color:#f3f6f9;letter-spacing:.3px}
+.lb-name,.lb-params{overflow-wrap:anywhere;text-align:center}
+.lb-preview-status{padding:36px;color:#f3f6f9;text-align:center}
+.lightbox.trash-preview :is(.lb-grade,.lb-note,.lb-acts,.badges,.lb-undo),
+.lightbox.empty-preview :is(.lb-fig,.lb-nav){display:none}
+.photo-folder{font-size:11px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 9px 5px}
+.lb-params{font-size:12px;color:#c3cdd8;letter-spacing:.4px;min-height:15px}
+.lb-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lb-acts button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#e8edf3;border-radius:10px;padding:8px 16px;font-size:13px;cursor:pointer}
+.lb-acts .dj{border-color:rgba(45,212,191,.4);color:#2dd4bf}
+.lb-acts .dr{border-color:rgba(129,140,248,.4);color:#a5b4fc}
+.lb-acts .db{border-color:rgba(245,158,11,.4);color:#fbbf24}
+.lb-acts button:disabled{opacity:.35;cursor:not-allowed}
+.lb-grade{display:flex;gap:6px;justify-content:center}
+.lb-grade button,.lb-note button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#e8edf3;border-radius:9px;padding:5px 12px;font-size:12px;cursor:pointer}
+.lb-grade button.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.lb-note{font-size:12px;color:#c3cdd8;display:flex;gap:8px;align-items:center;justify-content:center;min-height:18px}
+.lb-close{position:absolute;top:18px;right:22px;z-index:2;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#fff;width:38px;height:38px;border-radius:10px;font-size:20px;cursor:pointer}
+.lb-undo{position:absolute;top:18px;right:70px;z-index:2;height:38px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#fff}
+.lb-undo:disabled{opacity:.45}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#fff;width:44px;height:44px;border-radius:12px;font-size:24px;cursor:pointer}
+.lb-prev{left:22px}.lb-next{right:22px}
+.btn-undo{border:1px solid var(--line);background:var(--control-bg);color:var(--sub);padding:5px 12px;border-radius:8px;font-size:12px;cursor:pointer;transition:all .16s ease;white-space:nowrap}
+.btn-undo:hover:not(:disabled){color:var(--accent);border-color:rgba(15,118,110,.4);box-shadow:0 2px 10px rgba(15,118,110,.12)}
+.btn-undo:disabled{opacity:.3;cursor:not-allowed}
+.card{position:relative}
+.pick{position:absolute;top:8px;left:8px;z-index:5;cursor:pointer}
+.pick input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.card.picked{border-color:rgba(63,142,252,.55);box-shadow:0 4px 16px rgba(63,142,252,.16)}
+.card.focus{border-color:rgba(124,140,248,.6);box-shadow:0 4px 16px rgba(124,140,248,.18)}
+.card.fav-on{border-color:rgba(255,159,67,.6)}
+.fav{position:absolute;top:8px;right:8px;z-index:5;background:var(--star-bg);border:1px solid var(--line);color:var(--sub);width:28px;height:28px;border-radius:9px;cursor:pointer;font-size:15px;line-height:1;backdrop-filter:blur(8px)}
+.fav.on{color:#f59e0b;border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.14)}
+.batch-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;display:none;gap:12px;align-items:center;
+  padding:12px 18px;border-radius:16px;background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow-md)}
+.batch-bar.show{display:flex}
+#batchInfo{font-size:13px;color:var(--txt)}
+.batch-dialog{margin:auto;width:min(460px,calc(100vw - 32px));padding:20px;border:1px solid var(--brd);border-radius:16px;background:var(--card);color:var(--txt);box-shadow:var(--shadow-md)}
+.batch-dialog::backdrop{background:rgba(4,8,18,.6)}
+.batch-dialog h2{font-size:16px;color:var(--ink)}
+.batch-dialog p,.batch-dialog label{font-size:13px;line-height:1.55}
+.batch-dialog p{margin-top:8px;overflow-wrap:anywhere}
+.batch-dialog .batch-root{color:var(--sub)}
+.batch-dialog fieldset{margin-top:12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.batch-dialog legend{padding:0 4px;font-size:12px;color:var(--sub)}
+.batch-dialog label{display:flex;align-items:center;gap:8px;padding:4px 0}
+.batch-dialog input{accent-color:var(--accent)}
+.batch-dialog .dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.batch-dialog button{padding:8px 14px;border:1px solid var(--brd);border-radius:9px;background:var(--control-bg);color:var(--txt);cursor:pointer}
+.batch-dialog button[value="confirm"]{background:var(--danger);border-color:var(--danger);color:#fff}
+.batch-dialog button:disabled{opacity:.45;cursor:not-allowed}
+.batch-bar button{border:0;border-radius:10px;padding:9px 15px;cursor:pointer;font-size:13px;color:#fff}
+.b-jpg{background:var(--action);box-shadow:0 3px 12px rgba(63,142,252,.3)}
+.b-raw{background:var(--raw-action);box-shadow:0 3px 12px rgba(91,141,239,.3)}
+.b-both{background:var(--danger);box-shadow:0 3px 12px rgba(255,122,89,.3)}
+.batch-bar .b-clear{background:var(--neutral);color:var(--txt)}
+.b-grade{background:#334155;box-shadow:0 3px 12px rgba(51,65,85,.25)}
+.wrap{padding:0 18px 40px}
+.group{margin:16px 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:var(--surface);box-shadow:var(--shadow-sm)}
+.gh{padding:11px 15px 11px 18px;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.3px;color:var(--ink);font-weight:700;position:relative}
+.gh::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--orange),var(--accent))}
+.gh span{opacity:.55;font-size:12px;margin-left:8px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:14px}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:var(--card);box-shadow:var(--shadow-sm);transition:all .18s ease}
+.card:hover{transform:translateY(-5px);border-color:rgba(63,142,252,.4);box-shadow:var(--shadow-md)}
+.card img{width:100%;height:150px;object-fit:cover;display:block;background:var(--image-bg)}
+.card .ph{width:100%;height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--sub);background:var(--image-bg);line-height:1.5}
+.card .fn{font-size:11px;padding:7px 9px;word-break:break-all;color:var(--txt)}
+.badges{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:0 9px 6px}
+.burst-link{padding:3px 7px;border:1px solid var(--brd);border-radius:8px;background:var(--control-bg);color:var(--accent);font-size:10px;cursor:pointer}
+.b{font-size:10px;padding:3px 9px;border-radius:999px;background:var(--neutral);color:var(--sub)}
+.b.jpg{background:var(--accent-bg);color:var(--accent)}
+.b.raw{background:rgba(99,102,241,.12);color:var(--blue)}
+.b.broken{background:#fecaca;color:#b91c1c}
+.b.g-a{background:#dcfce7;color:#16a34a}
+.b.g-b{background:#dbeafe;color:#2563eb}
+.b.g-c{background:#f1f5f9;color:#64748b}
+.note-dot{color:var(--orange);margin-left:6px;font-size:10px;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:6px;padding:0 9px 9px}
+.acts button{flex:1 1 28%;font-size:11px;padding:7px 0;border-radius:12px;border:1px solid var(--line);background:var(--control-bg);cursor:pointer;color:var(--txt);transition:all .16s ease;white-space:nowrap}
+.acts .dj{border-color:rgba(63,142,252,.35);color:var(--accent)}
+.acts .dj:hover{background:var(--accent-bg)}
+.acts .dr{border-color:rgba(124,140,248,.35);color:var(--blue)}
+.acts .dr:hover{background:rgba(124,140,248,.1)}
+.acts .db{border-color:rgba(255,122,89,.35);color:var(--red)}
+.acts .db:hover{background:rgba(255,122,89,.1)}
+.acts button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+/* 回收站视图 */
+.trash-view{position:fixed;inset:0;background:var(--overlay);backdrop-filter:blur(20px);z-index:35;display:none;flex-direction:column}
+.trash-view.show{display:flex}
+.compare-view{position:fixed;inset:0;background:var(--overlay);backdrop-filter:blur(20px);z-index:35;display:none;flex-direction:column}
+.compare-view.show{display:flex}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding:16px 20px}
+.cmp-group+.cmp-group{border-top:1px solid var(--line);margin-top:8px}
+.cmp-group h4{padding:10px 20px 0;font-size:13px;font-weight:600;color:var(--sub)}
+.cmp-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cmp-tools button:disabled{opacity:.45;cursor:not-allowed}
+.tv-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.tv-head h3{font-size:16px;color:var(--txt)}
+.tv-head .r{display:flex;gap:10px}
+.tv-head button{border:1px solid var(--brd);border-radius:9px;padding:8px 14px;cursor:pointer;font-size:13px;color:var(--txt);background:var(--control-bg)}
+.tv-close{background:var(--control-bg)}
+.tv-bar{display:flex;align-items:center;gap:14px;padding:10px 20px;border-bottom:1px solid var(--line);font-size:13px}
+.tv-bar label.all{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--txt)}
+#selInfo{font-size:12px;color:var(--sub)}
+.tv-body{flex:1;overflow:auto;padding:16px 20px}
+.trow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:13px;box-shadow:var(--shadow-sm)}
+.trow .meta{flex:1;min-width:0}
+.trow .orig{font-size:11px;color:var(--sub);word-break:break-all}
+.trow .note{font-size:11px;color:var(--blue)}
+.trow .size{font-size:11px;color:var(--sub);white-space:nowrap}
+.trash-restore-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.trash-restore-actions button{border:1px solid var(--brd);border-radius:8px;background:var(--control-bg);color:var(--txt);padding:6px 9px;white-space:nowrap;cursor:pointer}
+.trash-restore-actions button:hover{border-color:var(--accent);color:var(--accent)}
+.trash-restore-actions button:disabled{opacity:.55;cursor:wait}
+.trash-preview-btn{display:grid;place-items:center;width:80px;height:60px;flex:none;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--image-bg);color:var(--sub);font-size:11px;cursor:pointer}
+.trash-preview-btn img{grid-area:1/1;width:100%;height:100%;object-fit:contain;background:var(--image-bg)}
+.trash-preview-btn span{grid-area:1/1}
+.tv-foot{display:flex;gap:10px;padding:12px 20px;border-top:1px solid var(--line)}
+.tv-foot button{border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:13px;color:#fff}
+.tv-restore{background:var(--action);box-shadow:0 2px 10px rgba(15,118,110,.3)}
+.tv-purge{background:var(--danger);box-shadow:0 2px 10px rgba(239,68,68,.3)}
+.tv-clear{background:var(--neutral);color:var(--txt)}
+.empty{text-align:center;color:var(--sub);padding:60px 0}
+.empty.loading{color:var(--accent);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes zap{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+.bar button:active{animation:zap .25s ease}
+
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start}
+.bar b{align-self:center}
+.web-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#body .card[data-slot]{min-height:272px}
+#body.view-large .card[data-slot]{min-height:332px}
+#body .card[data-slot] .fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#body .card[data-slot]:empty{background:var(--image-bg);box-shadow:none}
+#webInstall:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 17px;min-height:42px;color:#352005;background:#ffbf59;border:1px solid #d38b20;
+  font-size:15px;font-weight:750;white-space:nowrap;box-shadow:0 3px 10px #d68b2229}
+#webInstall:hover{background:#ffd180;box-shadow:0 4px 14px #d68b2240}
+.install-icon{position:relative;width:19px;height:14px;border:2px solid currentColor;border-radius:3px;margin-bottom:4px}
+.install-icon::before{content:"";position:absolute;bottom:-6px;left:3px;width:9px;border-bottom:2px solid}
+.install-icon::after{content:"+";position:absolute;inset:0;text-align:center;font:700 13px/10px system-ui}
+@media(max-width:940px){
+  .bar{grid-template-columns:1fr auto}
+  .web-actions{grid-area:2/1/3/-1}
+  #webInstall{grid-area:1/2}
+}
+@media(max-width:420px){
+  .bar{padding:0 12px;gap:10px}
+  .bar b{font-size:17px}
+  #webInstall:not([hidden]){padding:8px 11px;font-size:14px}
+}
+@media(display-mode:standalone){#webInstall:not([hidden]){display:none}}
+</style><style>#webInstall,#webWrite,#webUpdate,#webFolder,#welcomeLetter,.welcome-letter{display:none!important}</style></head><body>
+<header><div class="bar">
+<b>JR挑片铺</b>
+<div class="web-actions">
+<input type="hidden" id="dir"><select id="dirSel" hidden></select><input id="dirManual" hidden>
+<input id="webFolder" type="file" webkitdirectory multiple hidden>
+<button class="primary" id="webPick">加载公开样片</button>
+<button class="gray" id="webWrite" hidden>授权移动原片</button>
+<button class="gray" onclick="openTrash()">🗂️ 回收站小屋 (<span id="tcount">0</span>)</button>
+  <select id="themeMode" aria-label="主题" onchange="setTheme(this.value)">
+    <option value="system">跟随系统</option>
+    <option value="day">白天模式</option>
+    <option value="night">夜间模式</option>
+  </select>
+</div>
+<button type="button" id="webInstall"><span class="install-icon" aria-hidden="true"></span>安装到桌面</button>
+</div>
+<dialog id="installHelp" class="batch-dialog" aria-labelledby="installHeading">
+  <form method="dialog">
+    <h2 id="installHeading">安装 JR挑片铺</h2>
+    <p id="installSteps"></p>
+    <div class="dialog-actions"><button autofocus>知道了</button></div>
+  </form>
+</dialog>
+<div class="rules" id="webStatus" role="status">作品集示例：只读照片，不读取任何本地文件夹。</div>
+<div class="rules" id="webUpdate" hidden>新版已就绪。<button id="webApplyUpdate">更新并重开</button></div>
+<div class="stats"><span id="statsTxt"></span><span id="sessionStat" class="sess"></span><span class="stats-right"><button class="btn-view" id="viewBtn" onclick="toggleView()">大图看看</button><button class="btn-undo" id="undoBtn" disabled onclick="undoLast()">↩ 撤回一步</button></span></div>
+<div class="tools">
+  <input id="q" class="tool-search" placeholder="搜索照片或文件夹" aria-label="搜索照片或文件夹" oninput="onFilterChange()">
+  <select id="sFilter" aria-label="照片状态" onchange="onFilterChange()">
+    <option value="all">全部状态</option>
+    <option value="fav">只看收藏</option>
+    <option value="todo">只看待定</option>
+    <option value="rawonly">只看有 RAW</option>
+    <option value="broken">只看坏片</option>
+  </select>
+  <label class="tool-all"><input type="checkbox" id="pickAll" onchange="toggleAllPick(this.checked)"> 全选结果</label>
+  <details class="tool-more" id="toolMore">
+    <summary>更多 <span aria-hidden="true">▾</span></summary>
+    <div class="tool-menu">
+      <label>格式<select id="fFilter" onchange="onFilterChange()">
+        <option value="all">全部格式</option>
+        <option value="dual">双格式都要</option>
+        <option value="jpg">只要 JPG</option>
+        <option value="raw">只要 RAW</option>
+      </select></label>
+      <label>排序<select id="sortKey" onchange="onFilterChange()">
+    <option value="shoot">拍摄时间</option>
+    <option value="name">名字</option>
+    <option value="ctime">添加时间</option>
+    <option value="mtime">修改时间</option>
+    <option value="type">类型</option>
+    <option value="size">大小</option>
+    <option value="iso">ISO</option>
+    <option value="fnum">光圈</option>
+    <option value="focal">焦距</option>
+    <option value="shutter">快门</option>
+      </select></label>
+      <label>顺序<select id="sortDir" onchange="onFilterChange()">
+    <option value="asc">↑ 从旧到新</option>
+    <option value="desc">↓ 从新到旧</option>
+      </select></label>
+      <label>分组<select id="groupMode" onchange="onFilterChange()">
+    <option value="date">按日期分组</option>
+    <option value="burst">按连拍分组</option>
+    <option value="flat">全部铺开看</option>
+      </select></label>
+      <div class="tool-menu-actions">
+        <button onclick="closeMore(true);exportCSV()">导出清单</button>
+        <button onclick="closeMore(true);exportFavs()">导出收藏片</button>
+        <button onclick="closeMore(true);openWelcomeLetter()">开发者来信</button>
+        <button onclick="closeMore(true);document.getElementById('shortcutDialog').showModal()">键盘快捷键</button>
+        <button class="danger" onclick="closeMore(true);deleteUnfav(false)">清理当前结果的未收藏</button>
+        <button class="danger" onclick="closeMore(true);deleteUnfav(true)">清理整个目录的未收藏</button>
+      </div>
+    </div>
+  </details>
+</div></header>
+<div class="wrap" id="body" tabindex="0" aria-label="照片列表"></div>
+
+<dialog id="shortcutDialog" class="batch-dialog" aria-labelledby="shortcutTitle">
+  <form method="dialog">
+    <h2 id="shortcutTitle">键盘快捷键</h2>
+    <p>方向键移动，Enter 打开大图，Esc 返回。</p>
+    <p>空格勾选或取消，Shift + 方向键连续选择，Ctrl / ⌘ + A 全选当前结果。</p>
+    <p>Delete（Mac 可用 ⌘ + ⌫）移入回收站前确认，Ctrl / ⌘ + Z 撤回，Ctrl / ⌘ + F 搜索。</p>
+    <p>J 删除 JPG，K 删除 RAW，L 删除两种。</p>
+    <div class="dialog-actions"><button autofocus>关闭</button></div>
+  </form>
+</dialog>
+
+<dialog id="welcomeLetter" class="welcome-letter" aria-labelledby="welcomeTitle">
+  <form method="dialog">
+    <h2 id="welcomeTitle">JR 挑片铺 · 作品集样片</h2><p>打开照片文件夹即可选片。要移动原片或恢复照片，请在支持的浏览器里授权读写。</p>
+    <p>你好，欢迎用 JR挑片铺。</p>
+    <p>拍完照，最费时间的就是选片。连拍要反复放大比较，JPG 和 RAW 想分开删，SD 卡换了文件夹还可能遇到同名照片。</p>
+    <p>为了解决这些问题，我借助 AI 做了 JR挑片铺。现在我们可以按拍摄时间浏览、并排比较连拍，也能按格式删除和恢复照片。</p>
+    <p>使用中遇到问题，或有什么想加的功能，欢迎来信 <a href="mailto:3149690366@qq.com">3149690366@qq.com</a>。</p>
+    <p class="signature">JR</p>
+    <p><button type="button" onclick="document.getElementById('shortcutDialog').showModal()">键盘操作说明</button></p>
+    <footer>
+      <label><input id="skipWelcomeLetter" type="checkbox">下次启动时跳过</label>
+      <button autofocus>开始挑片</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="batch-bar" id="batchBar">
+  <span id="batchInfo">已挑 0 张</span>
+  <button class="b-grade" onclick="batchGrade('A')">标 A</button>
+  <button class="b-grade" onclick="batchGrade('B')">标 B</button>
+  <button class="b-grade" onclick="batchGrade('C')">标 C</button>
+  <button class="b-jpg" onclick="batchDelete('jpg')">删 JPG</button>
+  <button class="b-raw" onclick="batchDelete('raw')">删 RAW</button>
+  <button class="b-both" onclick="batchDelete('both')">删两种</button>
+  <button class="b-clear" onclick="clearPick()">不挑啦</button>
+</div>
+
+<dialog class="batch-dialog" id="batchDialog" aria-labelledby="batchDialogTitle" aria-describedby="batchDialogSummary batchEstimate">
+  <form method="dialog">
+    <h2 id="batchDialogTitle">移入回收站</h2>
+    <p id="batchDialogRoot" class="batch-root"></p>
+    <p id="batchDialogSummary"></p>
+    <fieldset id="batchScope">
+      <legend>处理范围</legend>
+      <div id="batchChoices"></div>
+    </fieldset>
+    <p id="batchEstimate" role="status"></p>
+    <div class="dialog-actions">
+      <button value="cancel" autofocus>取消</button>
+      <button value="confirm" id="batchConfirm" disabled>移入回收站</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="trash-view" id="trashView">
+<div class="tv-head">
+<h3>🗂️ 回收站小屋</h3>
+<div class="r">
+<button class="btn-undo" id="undoBtn2" disabled onclick="undoLast()">↩ 撤回一步</button>
+<button class="tv-clear" onclick="purgeAll()">清空小屋</button>
+<button class="tv-close" onclick="closeTrash()">回去挑片</button>
+</div>
+</div>
+<div class="tv-bar"><label class="all"><input type="checkbox" id="checkAll" onchange="toggleAll(this.checked)"> 全选</label><span id="selInfo"></span><span style="margin-left:auto;font-size:12px;color:var(--sub)">在小屋住满 14 天会被送走，找不回哦</span></div>
+<div class="tv-body" id="trashBody"></div>
+<div class="tv-foot">
+<button class="tv-restore" onclick="restoreSel()">放回相册</button>
+<button class="tv-purge" onclick="purgeSel()">永久删掉</button>
+<span style="font-size:12px;color:var(--sub);align-self:center">永久删掉就找不回啦</span>
+</div>
+</div>
+
+<div class="compare-view" id="compareView">
+  <div class="tv-head">
+    <h3 id="cmpTitle"></h3>
+    <div class="cmp-tools">
+      <button id="cmpPrev" onclick="addCompareGroup(-1)">加入上一组</button>
+      <button id="cmpNext" onclick="addCompareGroup(1)">加入下一组</button>
+      <button class="tv-close" onclick="closeCompare()">回去挑片</button>
+    </div>
+  </div>
+  <div class="tv-body"><div id="cmpGrid" tabindex="0" aria-label="对比照片"></div></div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <div class="lb-mask" onclick="closeLightbox()"></div>
+  <button class="btn-undo lb-undo" disabled onclick="undoLast(true)">↩ 撤回</button>
+  <button class="lb-close" aria-label="关闭预览" onclick="closeLightbox()">×</button>
+  <button class="lb-nav lb-prev" aria-label="上一张" onclick="stepLb(-1)">‹</button>
+  <div class="lb-stage">
+    <img id="lbImg" alt="" style="display:none">
+    <div class="lb-preview-status" id="lbPreviewStatus" role="status" hidden></div>
+    <div class="lb-fig">
+      <div class="lb-name" id="lbName"></div>
+      <div class="badges" id="lbBadges"></div>
+      <div class="lb-params" id="lbParams"></div>
+      <div class="lb-grade" id="lbGrade"></div>
+      <div class="lb-note" id="lbNote"></div>
+      <div class="lb-acts">
+        <button class="dj" id="lbJpgBtn" onclick="lbDelete('jpg')">删 JPG</button>
+        <button class="dr" id="lbRawBtn" onclick="lbDelete('raw')">删 RAW</button>
+        <button class="db" id="lbBothBtn" onclick="lbDelete('both')">删两种</button>
+      </div>
+    </div>
+  </div>
+  <button class="lb-nav lb-next" aria-label="下一张" onclick="stepLb(1)">›</button>
+</div>
+
+<script type="module" src="./app.js"></script><script src="../walkthrough.js"></script></body></html>
