@@ -258,14 +258,18 @@ body[data-pg="accounts"] #sphere,body[data-pg="accounts"] #numbers,body[data-pg=
 </style><style>html:not([lang="en"]) #photo6 .phHead h2::before{content:"一、"}
 html:not([lang="en"]) #video .vdHead h3::before{content:"二、"}
 html:not([lang="en"]) #pressCover .mdHead h3::before{content:"三、"}
-html:not([lang="en"]) #work h2::before{content:"一、"}
-html:not([lang="en"]) #plans .plHead h3::before{content:"二、"}
-html:not([lang="en"]) #labTitle::before{content:"三、"}
-html:not([lang="en"]) #accounts .acHead h2::before{content:"四、"}
+html:not([lang="en"]) #plans .plHead h3::before{content:"一、"}
+html:not([lang="en"]) #labTitle::before{content:"二、"}
+html:not([lang="en"]) #accounts .acHead h2::before{content:"三、"}
 html:not([lang="en"]) #about h2::before{content:"一、"}
 html:not([lang="en"]) #exp .exHead h3::before{content:"二、"}
 html:not([lang="en"]) #skills .skHead h3::before{content:"三、"}
-html:not([lang="en"]) #honor .hoHead h3::before{content:"四、"}#grid,#labGrid,.exList,.skList,.hoGrid,.phChips{counter-reset:sectionNo} #grid .case-card,#labGrid .case-card,.exItem,.skList>div,.hoCol,.phChip{counter-increment:sectionNo} .case-card .case-title b:before,.exItem h4:before,.skList h4:before,.hoCol h4:before,.phChip span:before{content:counter(sectionNo)". ";color:#d9bf92} .exBody{counter-reset:stepNo}.exBody>div{counter-increment:stepNo}.exBody>div>span:before{content:"（" counter(stepNo) "）"}.exBody>div>span{white-space:nowrap}.exBody>div{grid-template-columns:94px minmax(0,1fr)!important}.pieceNo{color:#d9bf92;font-size:.88em}#phOrb #phOrbWrap button img{visibility:hidden}#phOrb #phOrbWrap button{background-size:800% 700%;background-position:var(--atlas);background-repeat:no-repeat;background-color:#12161a}#phOrb.ready #phOrbWrap button{background-image:url("media/ph/orbit.webp")}#phOrb.isGrid #phOrbWrap button{aspect-ratio:4/3;background:url("media/ph/orbit.webp") no-repeat;background-size:800% 700%;background-position:var(--atlas);background-color:#12161a}</style><script>
+html:not([lang="en"]) #honor .hoHead h3::before{content:"四、"}#grid,#labGrid,.exList,.skList,.hoGrid,.phChips{counter-reset:sectionNo} #grid .case-card,#labGrid .case-card,.exItem,.skList>div,.hoCol,.phChip{counter-increment:sectionNo} .case-card .case-title b:before,.exItem h4:before,.skList h4:before,.hoCol h4:before,.phChip span:before{content:counter(sectionNo)". ";color:#d9bf92} .exBody{counter-reset:stepNo}.exBody>div{counter-increment:stepNo}.exBody>div>span:before{content:"（" counter(stepNo) "）"}.exBody>div>span{white-space:nowrap}.exBody>div{grid-template-columns:94px minmax(0,1fr)!important}.pieceNo{color:#d9bf92;font-size:.88em}#phOrb #phOrbWrap button img{visibility:hidden}#phOrb #phOrbWrap button{background-size:800% 700%;background-position:var(--atlas);background-repeat:no-repeat;background-color:#12161a}
+#phOrb:not(.ready) #phOrbWrap button{background:linear-gradient(112deg,#151b21 20%,#232b33 45%,#151b21 70%);background-size:220% 100%;animation:phShimmer 1.6s linear infinite}
+#phOrb.noAtlas #phOrbWrap button{background-image:none!important;background-color:#12161a}
+#phOrb.noAtlas #phOrbWrap button img{visibility:visible;width:100%;height:100%;object-fit:cover}
+@keyframes phShimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){#phOrb:not(.ready) #phOrbWrap button{animation:none}}#phOrb.ready #phOrbWrap button{background-image:url("media/ph/orbit.webp")}#phOrb.isGrid #phOrbWrap button{aspect-ratio:4/3;background:url("media/ph/orbit.webp") no-repeat;background-size:800% 700%;background-position:var(--atlas);background-color:#12161a}</style><script>
 (function(){
  function load(el){
   if(el.dataset.set){el.srcset=el.dataset.set;delete el.dataset.set}
@@ -707,6 +711,7 @@ function fullImg(u){ u=FULLMAP[u]||u; if(/^media\/ph\/[^\/]+\.(jpe?g|png|webp)$/
     near.disconnect()
   },{rootMargin:'700px 0px'})
   near.observe(orbBox)
+  ;(function(){var p=new Image();p.onload=function(){orbBox.classList.add('ready')};p.onerror=function(){orbBox.classList.add('noAtlas');orbTiles.forEach(function(o,k){var im=o.el.querySelector('img');if(im&&FLAT[k])im.src=thumb(FLAT[k].s)})};p.src='media/ph/orbit.webp'})()
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)draw()}).observe(orbBox)
   let block=0
   function draw(){if(flat||!orbBox.clientWidth)return;let size=Math.min(orbBox.clientWidth,orbBox.clientHeight),mobile=innerWidth<=1024,R=size*(mobile?.355:.381),top=-2
