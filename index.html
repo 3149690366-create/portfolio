@@ -1092,7 +1092,7 @@ function initLayout(){
  layoutReady=true;keys();cfg();designApply()
  if(!q('#layoutBtn'))return
  layoutBtn.onclick=()=>designerOpen(!designer);designDone.onclick=()=>designerOpen(false)
- designSave.onclick=()=>{designerOpen(false);openEditor();download(false)}
+ designSave.onclick=()=>{designerOpen(false);openEditor();download()}
  document.addEventListener('click',e=>{if(!designer||e.target.closest('#designPanel,.editDock,#panel,dialog'))return;let n=e.target.closest('[data-design-key]');if(!n)return;e.preventDefault();e.stopImmediatePropagation();selectTarget(n.dataset.designKey)},true)
  document.addEventListener('pointerdown',e=>{if(!designer||e.button!==0||e.target.closest('#designPanel,.editDock,#panel,dialog'))return;let n=e.target.closest('[data-design-key]');if(!n)return;e.stopImmediatePropagation();let k=n.dataset.designKey;selection=k;let s=cfg().styles[k]??={};drag={k,x:e.clientX,y:e.clientY,ox:s.x||0,oy:s.y||0,moved:false};designApply()},true)
  document.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<5)return;drag.moved=true;e.preventDefault();e.stopImmediatePropagation();let s=cfg().styles[drag.k];s.x=Math.round(drag.ox+dx);s.y=Math.round(drag.oy+dy);dirty=true;designApply()},true)
@@ -1223,9 +1223,9 @@ for(let a of draft.items){let m=a[7]||{};for(let k of Object.keys(slots)){
 let u=(m[k]||'').trim();if(!u)continue
 if(!valid(u)||(/^data:/i.test(u)&&!(['video','preview','pdf'].includes(k)))||(k==='pdf'&&!/\.pdf([?#]|$)|^data:application\/pdf;/i.test(u))){alert(a[1]+' · '+slots[k]+' 地址无效，请使用相对路径或完整网址。PDF 请使用 .pdf 文件地址。');return false}m[k]=u}}
 return true}
-async function writePage(blob,view){
-let name=(view?'index':'editor')+'-'+Date.now()+'.html'
-try{let f=await folder.getFileHandle(name,{create:true}),w=await f.createWritable();await w.write(blob);await w.close();if(!view)dirty=false;alert('已保存到 '+folder.name+' / '+name+'。'+(view?'展示时请一并保留素材目录。':'下次请打开此文件继续编辑。'))}catch(e){alert('写入失败，重新连接目录后再保存。')}}
+async function writePage(blob){
+let name='editor-'+Date.now()+'.html'
+try{let f=await folder.getFileHandle(name,{create:true}),w=await f.createWritable();await w.write(blob);await w.close();if(!view)dirty=false;alert('已保存到 '+folder.name+' / '+name+'。下次请打开此文件继续编辑。')}catch(e){alert('写入失败，重新连接目录后再保存。')}}
 async function chooseEntry(m,key){
 try{
 let [f]=await window.showOpenFilePicker({startIn:folder,types:[{description:'HTML',accept:{'text/html':['.html','.htm']}}]})
@@ -1295,11 +1295,10 @@ draft.shots.forEach((a,i)=>{let row=add(s,'div');image(row,a[0]);controls(row,dr
 let d=document.getElementById(id)||g;d.open=true;panel.scrollTop=id==='general'?0:d.offsetTop-90}
 function openEditor(){if(designer)designerOpen(false);if(writing)setWriting(false);draft=structuredClone(source);panel.showModal();form()}
 function commit(){if(!check())return false;if(busy){alert('请等待素材读取完成');return false}if(!draft.name.trim()||draft.items.some(a=>!a[1].trim())){alert('请填写姓名和项目名');return false}source=structuredClone(draft);dirty=true;refresh();return true}
-function download(view){
+function download(){
 if(!commit())return
 try{let root=clean.cloneNode(true);root.querySelector('#payload').textContent=JSON.stringify(source).replaceAll('<','\\u003c')
-if(view){root.querySelector('#layoutBtn')?.remove();root.querySelector('#designPanel')?.remove();root.querySelector('#inlineBtn').remove();root.querySelector('#edit').remove();root.querySelector('#panel').replaceChildren()}
-let blob=new Blob(['<!doctype html>',root.outerHTML],{type:'text/html;charset=utf-8'});if(folder){writePage(blob,view);return}let url=URL.createObjectURL(blob),a=add(document.body,'a');a.href=url;a.download='CyrusChen-'+(view?'Portfolio':'Editor')+'.html';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);if(!view)dirty=false}catch(e){alert('导出失败，请压缩素材后重试。')}}
+let blob=new Blob(['<!doctype html>',root.outerHTML],{type:'text/html;charset=utf-8'});if(folder){writePage(blob);return}let url=URL.createObjectURL(blob),a=add(document.body,'a');a.href=url;a.download='CyrusChen-Editor.html';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);dirty=false}catch(e){alert('导出失败，请压缩素材后重试。')}}
 
 
 
